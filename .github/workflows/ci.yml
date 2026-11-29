@@ -1,0 +1,38 @@
+name: CI
+
+# Un seul dossier pour les deux forges : GitHub lit .github/workflows nativement, Forgejo le lit en repli
+# (pas de dossier .forgejo/workflows : Forgejo ne lit que le premier dossier trouvé).
+#
+# Runners :
+#   GitHub  : hébergés (ubuntu-latest, windows-latest).
+#   Forgejo : self-hostés — Linux sur le poste Debian/KDE (p350), Windows sur le poste Windows
+#             (fractal), labels ubuntu-latest / windows-latest. Le label est un nom de routage, pas l'OS.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  tests:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Traductions
+        run: node scripts/i18n-test.mjs
+      - name: Lib
+        run: dotnet test tests
