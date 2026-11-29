@@ -7,6 +7,8 @@
     <AssemblyName>Pp.Canvas</AssemblyName>
     <RootNamespace>PpCanvas</RootNamespace>
     <Version>0.1.1</Version>
+    <Description>Moteur sémantique des canvas apps — chargement, typage, évaluation réactive, Test Studio.</Description>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <!-- Fork Power Fx : internes ouverts à Pp.Canvas par InternalsVisibleTo (src/pp/AssemblyInfo.Pp.cs du fork) ;
          1.8.1-pp.2 : CreateResolver internal virtual (delta fork, voir la fiche) -->
     <PowerFxVersion>1.8.1-pp.2</PowerFxVersion>
