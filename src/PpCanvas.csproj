@@ -39,6 +39,9 @@
     <!-- Hôte headless du toolkit : AppLoader, AppTypes, StudioEngine, CanvasLibrary, TestRunner (même patron que le fork,
          qui ouvre ses internes à Pp.Canvas) -->
     <InternalsVisibleTo Include="PpFx" />
+    <!-- pp-runtimes : l'exe pp-canvas et ses tests hôte (Data réseau, dev server, CLI) consomment les internes de la lib -->
+    <InternalsVisibleTo Include="pp-canvas" />
+    <InternalsVisibleTo Include="PpCanvas.Tests" />
   </ItemGroup>
 
 </Project>

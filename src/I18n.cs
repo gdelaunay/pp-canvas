@@ -39,10 +39,30 @@ static class I18n
         return JsonSerializer.Deserialize<Dictionary<string, string>>(stream) ?? [];
     });
 
+    // Catalogue additionnel d'un hôte (ressource de l'exe qui l'appelle) : ses textes s'ajoutent à ceux de la lib.
+    // Inscrit au démarrage de l'hôte, avant le premier T() ; clé commune : l'hôte gagne (inscrit en tête).
+    static readonly List<Dictionary<string, string>> Extra = [];
+    static readonly object Gate = new();
+
+    public static void AddCatalog(Stream json)
+    {
+        var texts = JsonSerializer.Deserialize<Dictionary<string, string>>(json) ?? [];
+        lock (Gate) Extra.Insert(0, texts);
+    }
+
     public static string T(FormattableString text) => T(text, CultureInfo.CurrentUICulture);
 
-    public static string T(FormattableString text, CultureInfo culture) =>
-        !IsFrench(culture) && Catalog.Value.TryGetValue(text.Format, out var en) && en.Length > 0
-            ? string.Format(CultureInfo.InvariantCulture, en, text.GetArguments())
-            : text.ToString(CultureInfo.InvariantCulture);
+    public static string T(FormattableString text, CultureInfo culture)
+    {
+        if (!IsFrench(culture))
+        {
+            lock (Gate)
+                foreach (var texts in Extra)
+                    if (texts.TryGetValue(text.Format, out var en) && en.Length > 0)
+                        return string.Format(CultureInfo.InvariantCulture, en, text.GetArguments());
+            if (Catalog.Value.TryGetValue(text.Format, out var libEn) && libEn.Length > 0)
+                return string.Format(CultureInfo.InvariantCulture, libEn, text.GetArguments());
+        }
+        return text.ToString(CultureInfo.InvariantCulture);
+    }
 }
