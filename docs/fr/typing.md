@@ -1,6 +1,6 @@
 # Typage
 
-Ce que Studio ajoute au moteur Power Fx, et l'inférence des types d'une app. Sert au typage ; l'exécution passe par le moteur standard ([runtime](runtime.md)). [Retour](https://forgejo.gdelaunay.fr/gdelaunay/pp-runtimes/src/branch/main/canvas/docs/en/engine.md)
+Ce que Studio ajoute au moteur Power Fx, et l'inférence des types d'une app. Sert au typage ; l'exécution passe par le moteur standard ([runtime](runtime.md)). [Retour](README.md)
 
 ## Fichiers
 

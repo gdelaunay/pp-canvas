@@ -1,6 +1,6 @@
 # Model
 
-Representation of a loaded app. No logic: `Loading` produces it, all read it. [Back](https://forgejo.gdelaunay.fr/gdelaunay/pp-runtimes/src/branch/main/canvas/docs/en/engine.md)
+Representation of a loaded app. No logic: `Loading` produces it, all read it. [Back](README.md)
 
 ## Files
 

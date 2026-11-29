@@ -1,6 +1,6 @@
 # Délégation
 
-Exécute filtres, tris, recherches, comptages et agrégats dans la source (toutes ses lignes) au lieu des lignes en cache, comme Power Apps. Partie de `Runtime` (`partial`) : `Execution/Runtime.Delegation.cs`. [Retour](https://forgejo.gdelaunay.fr/gdelaunay/pp-runtimes/src/branch/main/canvas/docs/en/engine.md)
+Exécute filtres, tris, recherches, comptages et agrégats dans la source (toutes ses lignes) au lieu des lignes en cache, comme Power Apps. Partie de `Runtime` (`partial`) : `Execution/Runtime.Delegation.cs`. [Retour](README.md)
 
 ## Principe
 

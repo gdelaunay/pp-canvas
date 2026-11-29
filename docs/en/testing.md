@@ -1,6 +1,6 @@
 # Tests and CLI
 
-Reading an app's `tests/`, running the Test Studio suites, report, CLI. Then the tests of the engine itself. [Back](https://forgejo.gdelaunay.fr/gdelaunay/pp-runtimes/src/branch/main/canvas/docs/en/engine.md)
+Reading an app's `tests/`, running the Test Studio suites, report, CLI. Then the tests of the engine itself. [Back](README.md)
 
 ## Files
 

@@ -1,6 +1,6 @@
 # Loading
 
-Reads an app folder into a `CanvasApp` ([model](model.md)). [Back](https://forgejo.gdelaunay.fr/gdelaunay/pp-runtimes/src/branch/main/canvas/docs/en/engine.md)
+Reads an app folder into a `CanvasApp` ([model](model.md)). [Back](README.md)
 
 ## Files
 

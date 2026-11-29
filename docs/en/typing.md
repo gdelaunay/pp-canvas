@@ -1,6 +1,6 @@
 # Typing
 
-What Studio adds to the Power Fx engine, and the inference of an app's types. Used for typing; execution goes through the standard engine ([runtime](runtime.md)). [Back](https://forgejo.gdelaunay.fr/gdelaunay/pp-runtimes/src/branch/main/canvas/docs/en/engine.md)
+What Studio adds to the Power Fx engine, and the inference of an app's types. Used for typing; execution goes through the standard engine ([runtime](runtime.md)). [Back](README.md)
 
 ## Files
 

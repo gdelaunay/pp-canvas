@@ -1,6 +1,6 @@
 # Connectors
 
-Operations of action connectors (Office 365 Users, custom connectors…) called from formulas. **Tabular** connectors (SharePoint, SQL Server, Excel) are tables: see [stores](stores.md). [Back](https://forgejo.gdelaunay.fr/gdelaunay/pp-runtimes/src/branch/main/canvas/docs/en/engine.md)
+Operations of action connectors (Office 365 Users, custom connectors…) called from formulas. **Tabular** connectors (SharePoint, SQL Server, Excel) are tables: see [stores](stores.md). [Back](README.md)
 
 ## Files
 

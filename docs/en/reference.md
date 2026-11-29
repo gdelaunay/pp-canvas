@@ -1,6 +1,6 @@
 # Control catalog
 
-Property types and default values of each canvas control: what `Loading` ([loading](loading.md#catalog)) uses to type an app. The `reference/` folder also carries the anchor table of the theme computation ([typing](typing.md#types)). [Back](https://forgejo.gdelaunay.fr/gdelaunay/pp-runtimes/src/branch/main/canvas/docs/en/engine.md)
+Property types and default values of each canvas control: what `Loading` ([loading](loading.md#catalog)) uses to type an app. The `reference/` folder also carries the anchor table of the theme computation ([typing](typing.md#types)). [Back](README.md)
 
 ## Files
 

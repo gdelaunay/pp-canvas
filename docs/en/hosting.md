@@ -1,6 +1,6 @@
 # Dev runtime
 
-Local server that serves apps to a UI: it renders the built front end (page and resources, on the same origin), opens the apps it is given — on the command line or from the page — and pushes the state of each over WebSocket. `pp-canvas dev [<app>] [--port 5180] [--env <url> | --dataverse <url>] [--libraries <folder>]`. Without `<app>`, the page opens on the empty app view; "Change app" puts the folder browsing panel (`GET /fs`) on the stage, without leaving the frame. Protocol: [protocol](https://forgejo.gdelaunay.fr/gdelaunay/pp-runtimes/src/branch/main/canvas/docs/en/protocol.md). [Back](https://forgejo.gdelaunay.fr/gdelaunay/pp-runtimes/src/branch/main/canvas/docs/en/engine.md)
+Local server that serves apps to a UI: it renders the built front end (page and resources, on the same origin), opens the apps it is given — on the command line or from the page — and pushes the state of each over WebSocket. `pp-canvas dev [<app>] [--port 5180] [--env <url> | --dataverse <url>] [--libraries <folder>]`. Without `<app>`, the page opens on the empty app view; "Change app" puts the folder browsing panel (`GET /fs`) on the stage, without leaving the frame. Protocol: [protocol](https://forgejo.gdelaunay.fr/gdelaunay/pp-runtimes/src/branch/main/canvas/docs/en/protocol.md). [Back](README.md)
 
 ## Files
 

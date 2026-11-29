@@ -1,6 +1,6 @@
 # Tables
 
-Typed tables (Dataverse, tabular connectors) and collections: values, cache, writes, constraints, lookups and relationships, write errors. Parts of `Runtime` (`partial`). The rows come from a [store](stores.md); delegated reads: [delegation](delegation.md). [Back](https://forgejo.gdelaunay.fr/gdelaunay/pp-runtimes/src/branch/main/canvas/docs/en/engine.md)
+Typed tables (Dataverse, tabular connectors) and collections: values, cache, writes, constraints, lookups and relationships, write errors. Parts of `Runtime` (`partial`). The rows come from a [store](stores.md); delegated reads: [delegation](delegation.md). [Back](README.md)
 
 ## Files
 

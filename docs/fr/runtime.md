@@ -1,6 +1,6 @@
 # Runtime (noyau)
 
-Évalue les formules d'une app sur `RecalcEngine`, porte l'état d'une exécution, garde les valeurs des propriétés en cache avec leurs dépendances, exécute les fonctions canvas. `Runtime` est une classe `partial` : le noyau est ici, le reste dans [controls](controls.md), [tables](tables.md), [delegation](delegation.md), [connectors](connectors.md). [Retour](https://forgejo.gdelaunay.fr/gdelaunay/pp-runtimes/src/branch/main/canvas/docs/en/engine.md)
+Évalue les formules d'une app sur `RecalcEngine`, porte l'état d'une exécution, garde les valeurs des propriétés en cache avec leurs dépendances, exécute les fonctions canvas. `Runtime` est une classe `partial` : le noyau est ici, le reste dans [controls](controls.md), [tables](tables.md), [delegation](delegation.md), [connectors](connectors.md). [Retour](README.md)
 
 ## Fichiers
 

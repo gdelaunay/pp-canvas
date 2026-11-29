@@ -1,6 +1,6 @@
 # Controls
 
-Behavior of the controls: input, choice lists, galleries, forms, local components, timers. Parts of `Runtime` (`partial`), called by `ComputePropertyAsync` ([runtime](runtime.md)). [Back](https://forgejo.gdelaunay.fr/gdelaunay/pp-runtimes/src/branch/main/canvas/docs/en/engine.md)
+Behavior of the controls: input, choice lists, galleries, forms, local components, timers. Parts of `Runtime` (`partial`), called by `ComputePropertyAsync` ([runtime](runtime.md)). [Back](README.md)
 
 ## Files
 

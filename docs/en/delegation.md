@@ -1,6 +1,6 @@
 # Delegation
 
-Runs filters, sorts, searches, counts and aggregates in the source (all its rows) instead of the cached rows, like Power Apps. Part of `Runtime` (`partial`): `Execution/Runtime.Delegation.cs`. [Back](https://forgejo.gdelaunay.fr/gdelaunay/pp-runtimes/src/branch/main/canvas/docs/en/engine.md)
+Runs filters, sorts, searches, counts and aggregates in the source (all its rows) instead of the cached rows, like Power Apps. Part of `Runtime` (`partial`): `Execution/Runtime.Delegation.cs`. [Back](README.md)
 
 ## Principle
 

@@ -1,6 +1,6 @@
 # Connecteurs
 
-Opérations des connecteurs d'action (Office 365 Users, connecteurs personnalisés…) appelées depuis les formules. Les connecteurs **tabulaires** (SharePoint, SQL Server, Excel) sont des tables : voir [stores](stores.md). [Retour](https://forgejo.gdelaunay.fr/gdelaunay/pp-runtimes/src/branch/main/canvas/docs/en/engine.md)
+Opérations des connecteurs d'action (Office 365 Users, connecteurs personnalisés…) appelées depuis les formules. Les connecteurs **tabulaires** (SharePoint, SQL Server, Excel) sont des tables : voir [stores](stores.md). [Retour](README.md)
 
 ## Fichiers
 

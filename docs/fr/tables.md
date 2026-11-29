@@ -1,6 +1,6 @@
 # Tables
 
-Tables typées (Dataverse, connecteurs tabulaires) et collections : valeurs, cache, écritures, contraintes, lookups et relations, erreurs d'écriture. Parties de `Runtime` (`partial`). Les lignes viennent d'un [store](stores.md) ; les lectures déléguées : [delegation](delegation.md). [Retour](https://forgejo.gdelaunay.fr/gdelaunay/pp-runtimes/src/branch/main/canvas/docs/en/engine.md)
+Tables typées (Dataverse, connecteurs tabulaires) et collections : valeurs, cache, écritures, contraintes, lookups et relations, erreurs d'écriture. Parties de `Runtime` (`partial`). Les lignes viennent d'un [store](stores.md) ; les lectures déléguées : [delegation](delegation.md). [Retour](README.md)
 
 ## Fichiers
 

@@ -1,6 +1,6 @@
 # Contrôles
 
-Comportement des contrôles : saisie, listes de choix, galeries, formulaires, composants locaux, timers. Parties de `Runtime` (`partial`), appelées par `ComputePropertyAsync` ([runtime](runtime.md)). [Retour](https://forgejo.gdelaunay.fr/gdelaunay/pp-runtimes/src/branch/main/canvas/docs/en/engine.md)
+Comportement des contrôles : saisie, listes de choix, galeries, formulaires, composants locaux, timers. Parties de `Runtime` (`partial`), appelées par `ComputePropertyAsync` ([runtime](runtime.md)). [Retour](README.md)
 
 ## Fichiers
 

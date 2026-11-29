@@ -1,6 +1,6 @@
 # Row sources
 
-Provide the rows of a typed table and receive its writes: memory, Dataverse, tabular connector. `Data/` depends only on [model](model.md); the table semantics (cache, key, constraints) are in the runtime ([tables](tables.md)). [Back](https://forgejo.gdelaunay.fr/gdelaunay/pp-runtimes/src/branch/main/canvas/docs/en/engine.md)
+Provide the rows of a typed table and receive its writes: memory, Dataverse, tabular connector. `Data/` depends only on [model](model.md); the table semantics (cache, key, constraints) are in the runtime ([tables](tables.md)). [Back](README.md)
 
 ## Files
 

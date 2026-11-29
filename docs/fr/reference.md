@@ -1,6 +1,6 @@
 # Catalogue des contrôles
 
-Types et valeurs par défaut des propriétés de chaque contrôle canvas : ce que `Loading` ([loading](loading.md#catalog)) utilise pour typer une app. Le dossier `reference/` porte aussi la table d'ancrage du calcul de thème ([typing](typing.md#types)). [Retour](https://forgejo.gdelaunay.fr/gdelaunay/pp-runtimes/src/branch/main/canvas/docs/en/engine.md)
+Types et valeurs par défaut des propriétés de chaque contrôle canvas : ce que `Loading` ([loading](loading.md#catalog)) utilise pour typer une app. Le dossier `reference/` porte aussi la table d'ancrage du calcul de thème ([typing](typing.md#types)). [Retour](README.md)
 
 ## Fichiers
 
