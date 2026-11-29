@@ -6,7 +6,7 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <AssemblyName>Pp.Canvas</AssemblyName>
     <RootNamespace>PpCanvas</RootNamespace>
-    <Version>0.1.1</Version>
+    <Version>0.1.2</Version>
     <Authors>gdelaunay</Authors>
     <Description>Moteur sémantique des canvas apps — chargement, typage, évaluation réactive, Test Studio.</Description>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>

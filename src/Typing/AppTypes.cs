@@ -389,7 +389,19 @@ sealed class AppTypes
         return ReadOnlySymbolTable.Compose([.. tables]);
     }
 
-    CheckResult? Check(Source source, string text, bool behavior, ReadOnlySymbolTable globals)
+    // Liaison d'une formule aux symboles finaux, pour la vérification statique d'un hôte (AppChecker du toolkit) : portée
+    // de la formule, Self et Parent comme au typage. Sans type attendu ni erreurs appliquées : l'hôte fixe le sien
+    // (`SetExpectedReturnValue`) et applique les siennes (`ApplyErrors`), c'est sa politique. null : panne du moteur (Faults).
+    // Les symboles sont ceux de `Globals` (déjà calculés à la construction) : un hôte lie toutes les formules de l'app.
+    internal CheckResult? Bind(Element? owner, string property, Formula formula, RecordType? locals = null) =>
+        Link(new Source(owner, property, formula, locals), formula.Text, formula.Behavior, Globals);
+
+    CheckResult? Check(Source source, string text, bool behavior, ReadOnlySymbolTable globals) =>
+        Link(source, text, behavior, globals, applyErrors: true);
+
+    // Le corps commun : portée, Self, Parent, puis Bind. `ApplyErrors` reste dans la protection : une panne de la liaison
+    // des types est une panne du moteur, pas une erreur de formule.
+    CheckResult? Link(Source source, string text, bool behavior, ReadOnlySymbolTable globals, bool applyErrors = false)
     {
         try
         {
@@ -400,7 +412,7 @@ sealed class AppTypes
             _engine.ParentType = e?.Parent != null && _elements.TryGetValue(e.Parent, out var parent) ? Readable(parent, final: false) : null;
             var check = new CheckResult(_engine).SetText(text, new ParserOptions { AllowsSideEffects = behavior, NumberIsFloat = true, Culture = EnUs })
                 .SetBindingInfo(symbols);
-            check.ApplyErrors();
+            if (applyErrors) check.ApplyErrors();
             return check;
         }
         catch (Exception ex)

@@ -44,6 +44,8 @@ Figé après construction : le runtime de dev partage les types d'une app entre 
 
 **Portée d'une formule** (`Scope`) : paramètres (corps de fonction de composant), `Locals`, `ThisItem` (+ `IsSelected` pour une galerie), contexte de l'écran, globaux. `Self` / `Parent` : `StudioEngine.SelfType` / `ParentType`.
 
+**`Bind(owner, property, formula, locals?)`** (interne) : la même liaison aux symboles finaux (`Globals`) pour un hôte qui vérifie ses formules sans les exécuter (AppChecker du toolkit). Sans type attendu ni erreurs appliquées : l'hôte fixe `SetExpectedReturnValue` et appelle `ApplyErrors`, c'est sa politique. Avant `ApplyErrors`, rien n'est signalé (`IsSuccess` vrai, `Errors` vide). null : panne du moteur (`Faults`).
+
 **`Record(e)`** : record d'un élément = ses `Props` typées ; `Selected`, `LastSubmit`, `Updates` = ligne des `Items` (`Selected` d'une galerie : + contrôles du modèle, `TemplateControls`) ; `__Row` d'une galerie = ligne seule, `__Copy` = type de `Selected` ; `SelectedItems`, `AllItems` = table ; `App.ActiveScreen` = record de l'écran + `Name`.
 
 ## CanvasLibrary

@@ -44,6 +44,8 @@ Frozen after construction: the dev runtime shares an app's types between its ses
 
 **Scope of a formula** (`Scope`): parameters (component function body), `Locals`, `ThisItem` (+ `IsSelected` for a gallery), the screen's context, globals. `Self` / `Parent`: `StudioEngine.SelfType` / `ParentType`.
 
+**`Bind(owner, property, formula, locals?)`** (internal): the same binding to the final symbols (`Globals`) for a host that checks its formulas without running them (the toolkit's AppChecker). No expected type and no applied errors: the host sets `SetExpectedReturnValue` and calls `ApplyErrors`, that is its policy. Before `ApplyErrors`, nothing is reported (`IsSuccess` true, `Errors` empty). null: an engine failure (`Faults`).
+
 **`Record(e)`**: record of an element = its typed `Props`; `Selected`, `LastSubmit`, `Updates` = row of the `Items` (`Selected` of a gallery: + template controls, `TemplateControls`); `__Row` of a gallery = row alone, `__Copy` = type of `Selected`; `SelectedItems`, `AllItems` = table; `App.ActiveScreen` = record of the screen + `Name`.
 
 ## CanvasLibrary
