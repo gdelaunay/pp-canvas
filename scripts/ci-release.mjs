@@ -39,10 +39,10 @@ const headers = {
 const version = tag.replace(/^v/, '')
 const feed = `${server}/api/packages/${repo.split('/')[0]}/nuget/index.json`
 const body = [
-  `Paquets NuGet \`Pp.PowerFx.Core\`, \`Pp.PowerFx.Interpreter\` et \`Pp.PowerFx.Json\` en version \`${version}\`.`,
+  `Paquet NuGet \`Pp.Canvas\` en version \`${version}\`.`,
   '',
   '```xml',
-  `<PackageReference Include="Pp.PowerFx.Interpreter" Version="[${version}]" />`,
+  `<PackageReference Include="Pp.Canvas" Version="[${version}]" />`,
   '```',
   '',
   `Source : \`${feed}\` — voir le README pour la configuration NuGet.`,
@@ -62,7 +62,7 @@ if (found.ok) {
   const created = await api(`/repos/${repo}/releases`, {
     method: 'POST',
     headers: { 'content-type': 'application/json' },
-    body: JSON.stringify({ tag_name: tag, name: `Pp.PowerFx ${version}`, body }),
+    body: JSON.stringify({ tag_name: tag, name: `Pp.Canvas ${version}`, body }),
   })
   if (created.ok) release = await created.json()
   else {
