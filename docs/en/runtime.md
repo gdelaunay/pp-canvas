@@ -15,6 +15,7 @@ Evaluates an app's formulas on `RecalcEngine`, carries the state of a run, keeps
 | `Execution/Runtime.Functions.cs` | `InvokeMoreAsync`: other canvas functions |
 | `Execution/ControlRecord.cs` | value of a control in the formulas |
 | `Execution/FormulaRewriter.cs` | rewrites before execution |
+| `Execution/JsonValues.cs` | `FormulaValue` ↔ `JsonNode` conversion (published values, restored `SaveData`) |
 
 Property dispatch (`PropertyAsync`, `ComputePropertyAsync`) and cell keys (`KeyAsync`) are in `Execution/Runtime.Controls.cs` ([controls](controls.md)).
 
@@ -27,7 +28,7 @@ Property dispatch (`PropertyAsync`, `ComputePropertyAsync`) and cell keys (`KeyA
 
 ## RunContext
 
-Settings of a run, provided by [testing](testing.md) or `Program`:
+Settings of a run, provided by [testing](testing.md) or by the host:
 
 | Field | Meaning |
 |---|---|
@@ -37,6 +38,11 @@ Settings of a run, provided by [testing](testing.md) or `Program`:
 | `Store` | `Func<DataSource, ITableStore?>`: row source; absent, or `null` for a table: `MemoryStore` on `Data` |
 | `Connectors` | `IConnectorService`; absent: `SimulatedConnectors.Empty` (every call is an error) |
 | `MediaUrl` | URL of an app media for the UI (an `Image` value naming a media that has bytes; without bytes, blank); absent: the name stays the name |
+| `Associations` | initial N-N associations (`SeedAssociation`), loaded into `Associations` on `Reset` |
+| `ImageUrl` | URL of a row image (`ImageLink`, Dataverse image column) served by the host |
+| `Download` | download of an external image (`http`/`https`) by the host for the `Image` control's measurements |
+| `Blob` | resolution of a dropped file (`appres://blobmanager/…`): `(Url, Name, ContentType, Content)` |
+| `SampleUrl` | replacement URL for a player sample resource (`/ctrllib/…`) |
 
 ## State
 
@@ -184,6 +190,6 @@ Rewrites the text before binding, by edits on the tree's spans:
 - Canvas function: signature in `CanvasLibrary`, effect in `InvokeAsync` (state, navigation) or `InvokeMoreAsync` (the rest). Outside both: "not supported".
 - Computed property: new case in `ComputePropertyAsync`, before the typed value.
 - Rewrite: edit in `FormulaRewriter.Rewrite` + collection in `Collector`.
-- Run setting: field of `RunContext`, filled by `TestLoader` or `Program`.
+- Run setting: field of `RunContext`, filled by `TestLoader` or by the host.
 - Per-case state: to clear in `Reset()`.
 - State read by a property: an atom, `Track` on read, `Invalidate` on each write; `CacheMatchesFullEvaluation` reports an omission.

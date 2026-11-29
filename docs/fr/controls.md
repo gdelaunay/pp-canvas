@@ -13,6 +13,10 @@ Comportement des contrôles : saisie, listes de choix, galeries, formulaires, co
 | `Runtime.Timers.cs` | horloge virtuelle, timers |
 | `Runtime.Playback.cs` | lecteurs `Audio`/`Video` : état rapporté par le navigateur (`Time`, `Duration`, `Paused`), `OnStart`/`OnPause`/`OnEnd` |
 | `Runtime.Charts.cs` | graphiques : clic rapporté par le navigateur (`ChartAsync`) → `Selected`, `SelectedItems`, `OnSelect` ; colonnes `Items.*` projetées au chargement (`AppLoader.ChartItems` : `__Labels`, `__SeriesN`, `SeriesLabels`) |
+| `Runtime.Containers.cs` | conteneurs `GroupContainer` en disposition automatique (`AutoLayout`) ou grille (`GridLayout`) |
+| `Runtime.Images.cs`, `ImageInfo.cs` | contrôle `Image` : mesures (`OriginalWidth`, `OriginalHeight`, `EXIFOrientation`), lecture des en-têtes PNG/JPEG/GIF/WebP/BMP/SVG |
+| `Runtime.Pdf.cs` | lecteur `PDFViewer` (`Page`, `PageCount`, `Zoom`…) |
+| `Runtime.View3D.cs` | contrôle `ViewIn3D` (`Selected`, `SelectedItems`, `ViewPoint`…) |
 
 ## Saisie
 

@@ -1,15 +1,16 @@
 # Tests
 
-Lecture de `tests/` d'une app, exécution des suites Test Studio, rapport, CLI. Puis les tests du moteur lui-même. [Retour](README.md)
+Lecture de `tests/` d'une app et exécution des suites Test Studio, puis les tests du moteur lui-même. [Retour](README.md)
 
 ## Fichiers
 
 | Fichier | Rôle |
 |---|---|
+| `Testing/AppTests.cs` | `AppTests`, `TestSuite`, `TestCase`, `TestStep` |
 | `Testing/TestLoader.cs` | `tests/*.yaml`, `_app.yaml`, `_runtime.yaml` → `AppTests` |
 | `Testing/TestData.cs` | `tests/data/*` → lignes par table |
 | `Testing/ConnectorData.cs` | `tests/connectors/*.yaml` → `SimulatedConnectors` |
-| `Testing/TestRunner.cs` | exécution des suites et des cas |
+| `Testing/TestRunner.cs` | exécution des suites et des cas (`SuiteReport`, `CaseReport`) |
 
 ## AppTests
 
@@ -73,34 +74,17 @@ Lecture de `tests/` d'une app, exécution des suites Test Studio, rapport, CLI. 
 |---|---|
 | `TestStudioTests` | statut attendu de chaque cas des apps ; cache des valeurs vérifié tout au long (`CacheMatchesFullEvaluation`) |
 | `RecalcTests` | valeurs envoyées à l'UI à l'écoute, coût d'une action en évaluations, cible choisie par `SetFocus` (classique atteignable, dernier appel gagne, galerie et `-1` et autre écran : sans lot), effets sur le navigateur (URL de `Launch`, ordre, lot de l'action), données de `SaveData` gardées par le navigateur et relues au type de la collection |
-| `DevSessionTests` | messages du runtime de dev : écran de démarrage (avec `focus`), saisie, clic, cible inconnue, médias ; sessions qui partagent les types d'une app, pas son état |
-| `WebAssetsTests` | front embarqué servi par le runtime de dev (`Hosting/WebAssets`) : `index.html` (HTML portant `id="root"`), type de contenu d'une ressource, `licenses.md`, chemin inconnu et traversée hors table — sauté si `dist` non embarqué (cas `WebFact`) |
 | `LoaderTests` | éléments, tables, choix, erreurs de chargement |
 | `MsappTests` | les formes empaquetées : `.msapp` lu tel quel, dossier d'export, `.zip`, refus (archive sans `Src`, YAML invalide, `.zip` selon son contenu) |
-| `AppRegistryTests` | ouverture d'une app par son chemin (id, chargement unique, rechargement, fermeture) et explorateur de dossiers (`Folders`) |
-| `UploadTests` | dépôt d'un `.msapp` : mêmes octets → même app, octets invalides refusés |
-| `TypingTests` | formules refusées au typage |
+| `TypingTests`, `BareTableTests`, `EnumBlankTests` | formules refusées au typage, inférence des propriétés `Table`/`Record` nues, littéraux texte d'énumérations |
 | `TestDataTests` | données de test, erreurs |
-| `ConnectorTests` | connecteurs simulés ; `Live*` en direct (lecture seule) |
-| `DataverseTests` | tables en direct : lecture, écritures (dont lookup vidé sur une ligne recréée par l'upsert), refus, mêmes requêtes que la mémoire, colonne image (`SourceImage` : Dataverse seulement, sans objet sur Dataworld) |
-| `DataverseStoreTests` | requêtes d'écriture sur un faux serveur : lookup vidé dans un seul `PATCH` (`_<lookup>_value: null`, `AutoDisassociate`), lookup posé par `@odata.bind` |
 | `ManyToManyTests` | N-N hors exécution : colonnes posées des deux côtés, typage (table de l'autre côté), associations des données de test, suivi mémoire partagé |
 | `DelegationTests` | 600 lignes en mémoire : filtre, recherche, tri, comptage, agrégats délégués, reste plafonné |
-| `NotificationTests` | notification d'une écriture en échec |
+| `NotificationTests`, `FaultTests` | notification d'une écriture en échec ; pannes du moteur gardées dans `Faults` sans interrompre l'app |
 | `ThemeTests` | rampe de chaque thème contre les relevés au player, `PrimaryForeground`, réglages lus dans l'archive, thèmes en globaux, valeurs publiées et publication au changement du thème actif |
-| `I18nTests` | langue des messages : français de référence, anglais du catalogue, repli sur le français, messages du moteur et de Power Fx dans la langue de la session, langue de la session |
-
-**Tests en direct** : attribut `LiveFact(variable)`, ignorés si la variable est absente. Chemins depuis la racine du dépôt.
-
-| Variable | Suite | Environnement requis |
-|---|---|---|
-| `PP_CANVAS_ENV` | `DataverseTests` | tables de `Donnees` (solution `pptst_`) et ligne `DATA-001` : `dataworld serve canvas/engine/tests/fixtures/apps/Donnees/Donnees.msapr --db :memory: --data database/tests/fixtures/data` |
-| `PP_CANVAS_ENV` | `PP_CANVAS_CONNECTORS_ENV` | `ConnectorTests`, `SharePointTests`, `TabularTests` | connexions actives Office 365 Users et PP Runtime Test API (solution `PPRuntimeTests`) ; liste `test_transformation_Voitures` (SharePoint) ; connexions de l'app `Tabulaire` (SQL Server, Excel) |
-| `PP_CANVAS_SHAREPOINT_SITE`, `PP_CANVAS_SQL_SERVER` | `SharePointTests`, `TabularTests` | fixtures anonymisées (`contoso`) : URL réelle du site SharePoint et hôte réel du serveur SQL, remis dans le jeu de données des sources (`LiveSource`) |
-
-Les tests en direct comparent les lignes et agrégats de la source réelle à ceux du `MemoryStore` : ils garantissent que la sémantique en mémoire reste celle de la source.
-
-`PP_CANVAS_ENV` ne porte qu'une URL pour deux suites qui visent deux apps : `serve` accepte plusieurs `.msapr` (les schémas fusionnent), mais les données initiales ne se chargent qu'une fois, depuis un seul `--data`, et les deux seeds ne vivent pas au même endroit. Les suites se passent donc l'une après l'autre, chacune sur son instance (`dotnet test engine --filter FullyQualifiedName~DataverseN2NTests`).
+| `GalleryTests`, `DataTableTests`, `DataGridTests`, `RowTemplateTests`, `FormTests`, `ContainerTests`, `AutoHeightTests`, `ItemDisplayTextTests`, `RichTextEditorTests`, `StartOfWeekTests` | contrôles classiques et modernes, disposition, galeries, grilles, formulaires, conteneurs |
+| `ImageTests`, `AttachmentsModernTests`, `ChartTests`, `PlaybackTests`, `PdfViewerTests`, `PdfFunctionTests`, `View3DTests`, `MobileTests` | médias et images, pièces jointes, graphiques, lecteurs audio/vidéo, PDF, 3D, contrôles mobiles |
+| `I18nTests` | langue des messages : français de référence, anglais du catalogue, repli sur le français, messages du moteur et de Power Fx dans la langue de la session |
 
 ## Étendre
 

@@ -69,7 +69,7 @@ Corrections de `controls.json` et `app-screen.json` par rapport à ce que donne 
 
 ## Mettre à jour
 
-Tout relevé dans Studio se reporte directement dans `controls.json` ; on ne régénère pas le fichier. Vérifier avec `dotnet test engine`, dont les tests de chargement et de typage dépendent du catalogue.
+Tout relevé dans Studio se reporte directement dans `controls.json` ; on ne régénère pas le fichier. Vérifier avec `dotnet test tests`, dont les tests de chargement et de typage dépendent du catalogue.
 
 `hue-snapping.json` ne suit pas Studio mais `microsoft/fluentui` (branche `master`) : à recopier depuis `hueMap.ts` si le Theme Designer change ses points d'ancrage — `ThemeTests` le verrait.
 

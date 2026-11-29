@@ -1,15 +1,16 @@
 # Tests
 
-Reading an app's `tests/`, running the Test Studio suites, report, CLI. Then the tests of the engine itself. [Back](README.md)
+Reading an app's `tests/` and running the Test Studio suites, then the tests of the engine itself. [Back](README.md)
 
 ## Files
 
 | File | Role |
 |---|---|
+| `Testing/AppTests.cs` | `AppTests`, `TestSuite`, `TestCase`, `TestStep` |
 | `Testing/TestLoader.cs` | `tests/*.yaml`, `_app.yaml`, `_runtime.yaml` → `AppTests` |
 | `Testing/TestData.cs` | `tests/data/*` → rows per table |
 | `Testing/ConnectorData.cs` | `tests/connectors/*.yaml` → `SimulatedConnectors` |
-| `Testing/TestRunner.cs` | running suites and cases |
+| `Testing/TestRunner.cs` | running suites and cases (`SuiteReport`, `CaseReport`) |
 
 ## AppTests
 
@@ -73,34 +74,17 @@ Reading an app's `tests/`, running the Test Studio suites, report, CLI. Then the
 |---|---|
 | `TestStudioTests` | expected status of each case of the apps; cached values checked throughout (`CacheMatchesFullEvaluation`) |
 | `RecalcTests` | values sent to the listening UI, cost of an action in evaluations, target chosen by `SetFocus` (reachable classic control, last call wins, gallery and `-1` and other screen: no batch), effects on the browser (`Launch` URL, order, batch of the action), `SaveData` data kept by the browser and reread at the collection's type |
-| `DevSessionTests` | dev runtime messages: startup screen (with `focus`), input, click, unknown target, media; sessions sharing an app's types, not its state |
-| `WebAssetsTests` | embedded front end served by the dev runtime (`Hosting/WebAssets`): `index.html` (HTML carrying `id="root"`), content type of a resource, `licenses.md`, unknown path and traversal outside the table — skipped if `dist` is not embedded (`WebFact` cases) |
 | `LoaderTests` | elements, tables, choices, loading errors |
 | `MsappTests` | the packaged shapes: `.msapp` read as is, export folder, `.zip`, refusals (archive without `Src`, invalid YAML, `.zip` depending on its content) |
-| `AppRegistryTests` | opening an app by its path (id, single loading, reloading, closing) and folder browser (`Folders`) |
-| `UploadTests` | drop of a `.msapp`: same bytes → same app, invalid bytes refused |
-| `TypingTests` | formulas refused at typing |
+| `TypingTests`, `BareTableTests`, `EnumBlankTests` | formulas refused at typing, inference of bare `Table`/`Record` properties, enum text literals |
 | `TestDataTests` | test data, errors |
-| `ConnectorTests` | mocked connectors; `Live*` live (read only) |
-| `DataverseTests` | live tables: read, writes (including lookup cleared on a row recreated by the upsert), refusals, same queries as memory, image column (`SourceImage`: Dataverse only, not applicable on Dataworld) |
-| `DataverseStoreTests` | write requests on a fake server: lookup cleared in a single `PATCH` (`_<lookup>_value: null`, `AutoDisassociate`), lookup set by `@odata.bind` |
 | `ManyToManyTests` | N-N outside execution: columns set on both sides, typing (table on the other side), test data associations, shared in-memory tracking |
 | `DelegationTests` | 600 rows in memory: delegated filter, search, sort, count, aggregates, the rest capped |
-| `NotificationTests` | notification of a failed write |
+| `NotificationTests`, `FaultTests` | notification of a failed write; engine faults kept in `Faults` without stopping the app |
 | `ThemeTests` | ramp of each theme against the player observations, `PrimaryForeground`, settings read from the archive, themes as globals, published values and publication when the active theme changes |
-| `I18nTests` | message language: French reference, English from the catalog, fallback to French, engine and Power Fx messages in the session language, session language |
-
-**Live tests**: `LiveFact(variable)` attribute, skipped if the variable is absent. Paths from the repository root.
-
-| Variable | Suite | Required environment |
-|---|---|---|
-| `PP_CANVAS_ENV` | `DataverseTests` | tables of `Donnees` (solution `pptst_`) and row `DATA-001`: `dataworld serve canvas/engine/tests/fixtures/apps/Donnees/Donnees.msapr --db :memory: --data database/tests/fixtures/data` |
-| `PP_CANVAS_ENV` | `PP_CANVAS_CONNECTORS_ENV` | `ConnectorTests`, `SharePointTests`, `TabularTests` | active connections Office 365 Users and PP Runtime Test API (solution `PPRuntimeTests`); list `test_transformation_Voitures` (SharePoint); connections of the `Tabulaire` app (SQL Server, Excel) |
-| `PP_CANVAS_SHAREPOINT_SITE`, `PP_CANVAS_SQL_SERVER` | `SharePointTests`, `TabularTests` | anonymized fixtures (`contoso`): real URL of the SharePoint site and real host of the SQL server, put back into the sources' dataset (`LiveSource`) |
-
-The live tests compare the rows and aggregates of the real source with those of the `MemoryStore`: they guarantee that the in-memory semantics stay the source's.
-
-`PP_CANVAS_ENV` only carries one URL for two suites targeting two apps: `serve` accepts several `.msapr` (the schemas merge), but the initial data only loads once, from a single `--data`, and the two seeds do not live in the same place. The suites are therefore run one after the other, each on its own instance (`dotnet test engine --filter FullyQualifiedName~DataverseN2NTests`).
+| `GalleryTests`, `DataTableTests`, `DataGridTests`, `RowTemplateTests`, `FormTests`, `ContainerTests`, `AutoHeightTests`, `ItemDisplayTextTests`, `RichTextEditorTests`, `StartOfWeekTests` | classic and modern controls, layout, galleries, grids, forms, containers |
+| `ImageTests`, `AttachmentsModernTests`, `ChartTests`, `PlaybackTests`, `PdfViewerTests`, `PdfFunctionTests`, `View3DTests`, `MobileTests` | media and images, attachments, charts, audio/video players, PDF, 3D, mobile controls |
+| `I18nTests` | message language: French reference, English from the catalog, fallback to French, engine and Power Fx messages in the session language |
 
 ## Extending
 

@@ -69,7 +69,7 @@ Fixes of `controls.json` and `app-screen.json` relative to what `describe_contro
 
 ## Updating
 
-Every observation in Studio goes straight into `controls.json`; the file is not regenerated. Check with `dotnet test engine`, whose loading and typing tests depend on the catalog.
+Every observation in Studio goes straight into `controls.json`; the file is not regenerated. Check with `dotnet test tests`, whose loading and typing tests depend on the catalog.
 
 `hue-snapping.json` does not follow Studio but `microsoft/fluentui` (`master` branch): to copy again from `hueMap.ts` if the Theme Designer changes its anchor points — `ThemeTests` would see it.
 

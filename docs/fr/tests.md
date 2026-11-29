@@ -16,7 +16,7 @@ Une app = un dossier `Src/*.pa.yaml` (sources de Studio), avec en option son `*.
 
 Les fichiers commençant par `_` dans `data/` et `connectors/` sont ignorés.
 
-Une app d'un projet pp-toolkit a ses composants de bibliothèque dans `<app>/../../libraries/<Lib>/Src/Components/*.pa.yaml`, lus comme des composants locaux ; autre emplacement : `--libraries <dossier>`. Bibliothèque introuvable : ses instances ne sont pas typées ([support](support.md#composants)).
+Une app d'un projet pp-toolkit a ses composants de bibliothèque dans `<app>/../../libraries/<Lib>/Src/Components/*.pa.yaml`, lus comme des composants locaux (ou dans le dossier passé à `AppLoader.Load`). Bibliothèque introuvable : ses instances ne sont pas typées ([support](support.md#composants)).
 
 ## Suites et cas
 
@@ -79,31 +79,4 @@ Operations:
 
 ## Exécution
 
-```
-dotnet run --project engine/src -- test <dossier de l'app> [--junit <fichier>] [--env <url> | --dataverse <url>] [--libraries <dossier>]
-```
-
-| Option | Effet |
-|---|---|
-| `--junit <fichier>` | écrit un rapport JUnit |
-| `--env <url>` | mode direct complet (ci-dessous) |
-| `--dataverse <url>` | tables Dataverse seules lues et écrites à cette adresse (environnement, ou Dataworld en local) ; tables tabulaires en mémoire, connecteurs simulés |
-| `--libraries <dossier>` | bibliothèques de composants lues dans ce dossier, au lieu de `<dossier de l'app>/../../libraries` |
-
-Code de sortie : 0 tout réussi ; 1 un cas échoue ; 2 l'app ou ses tests ne se chargent pas (YAML invalide, données de test ou réponses simulées qui ne correspondent pas à l'app : fichier et ligne ou opération indiqués), ou rapport JUnit non écrit.
-
-Messages en français ou en anglais : `PP_LANG` (`fr`, `en`), sinon la langue du système.
-
-### Mode direct (`--env https://<org>.crm.dynamics.com`)
-
-> **Ouvrir une app, c'est exécuter son code avec vos droits.** En mode direct (`--env`, `--dataverse`), toute app ouverte par le processus — y compris un `.msapp` glissé sur la page de `dev` — lit et écrit dans l'environnement dès son `OnStart`, sans le consentement que demande Power Apps. N'y ouvrir que des apps de confiance ; la commande l'annonce au démarrage (« mode direct : écritures réelles sur … »).
-
-- Tables Dataverse de l'app lues dans l'environnement (Web API) ; tables des connecteurs tabulaires par le service de connecteurs, avec la connexion de l'app (référence du `.msapr`) si elle est active, sinon la première active de l'API. Au lieu des données de test, à chaque cas (la limite de lignes de données de l'app au plus sans délégation).
-- Écritures faites dans la source (`Patch`, `Collect`, `Remove`, `Relate`…). Les données ne sont **pas** remises à zéro entre les cas : les tests créent leurs propres lignes et les suppriment.
-- Écriture refusée : erreur `ErrorKind.Sync` avec le message du serveur, dans `Errors`.
-- Connecteurs appelés au lieu des réponses simulées, avec une connexion active de l'environnement, comme Power Apps.
-- Authentification : session `az` en dev ; en CI, utilisateur d'application (`AZURE_TENANT_ID`, `AZURE_CLIENT_ID`, `AZURE_CLIENT_SECRET`, comme `DefaultAzureCredential`).
-
-### Rapport JUnit
-
-Une suite Test Studio par `<testsuite>`, un cas par `<testcase>` (`classname` : la suite, `time` : durée), `<failure>` (étape et message), `<skipped>` (cas ignoré). Traces (`Trace`), notifications (`Notify`) et `Launch` du cas dans `<system-out>`. Échec de `OnTestSuiteComplete` : cas `OnTestSuiteComplete` en `<error>`. Dossier du fichier créé au besoin ; pas de rapport si l'app ne se charge pas.
+`TestLoader.Load(appDir, app.Data)` lit le dossier `tests/` en `AppTests` (suites, propriétés globales et `RunContext` pré-rempli avec `MemoryStore` et `SimulatedConnectors`), puis `new TestRunner(app, tests).RunAsync()` exécute les suites et produit un `SuiteReport` par suite ([testing](testing.md)). L'hôte peut remplacer les stores ou les connecteurs dans `RunContext` pour exécuter les mêmes suites contre un environnement en direct, et sérialise les rapports (console, JUnit, JSON).

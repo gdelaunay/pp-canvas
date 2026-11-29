@@ -11,6 +11,7 @@ What Studio adds to the Power Fx engine, and the inference of an app's types. Us
 | `Typing/StudioEngine.cs` | engine with Studio's rules: `Self`, `Parent`, multi-condition `Filter`, `Distinct` |
 | `Typing/Types.cs` | model types → Power Fx types |
 | `Typing/ConnectorFunction.cs` | connector operations → functions ([connectors](connectors.md)) |
+| `Typing/BrandPalette.cs` | Fluent UI v9 theme ramp calculation and Power Apps mechanisms ([Fluent theme calculation](fluent-theme-calcul.md)) |
 
 ## AppTypes
 

@@ -57,4 +57,4 @@ What `Builder` does not translate stays evaluated on the cache; the list of non-
 ## Extending
 
 - Delegated function: `case` in `Rewriter.Visit`, method in `Builder` if it composes the query.
-- Condition or operator: `Builder` (translation), `Condition` if new node, and the three translations in the [stores](stores.md) (`MemoryStore.Matches`, `DataverseStore.Filter`, `TabularStore.Filter`).
+- Condition or operator: `Builder` (translation), `Condition` if new node, and the translation in [stores](stores.md) (`MemoryStore.Matches` and the host's stores).

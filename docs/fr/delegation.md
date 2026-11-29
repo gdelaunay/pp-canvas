@@ -57,4 +57,4 @@ Ce que `Builder` ne traduit pas reste évalué sur le cache ; la liste des forme
 ## Étendre
 
 - Fonction déléguée : `case` dans `Rewriter.Visit`, méthode dans `Builder` si elle compose la requête.
-- Condition ou opérateur : `Builder` (traduction), `Condition` si nouveau nœud, et les trois traductions dans les [stores](stores.md) (`MemoryStore.Matches`, `DataverseStore.Filter`, `TabularStore.Filter`).
+- Condition ou opérateur : `Builder` (traduction), `Condition` si nouveau nœud, et la traduction dans [stores](stores.md) (`MemoryStore.Matches` et les stores de l'hôte).

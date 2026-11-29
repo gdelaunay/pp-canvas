@@ -16,7 +16,7 @@ An app = a `Src/*.pa.yaml` folder (Studio sources), with optionally its `*.msapr
 
 Files starting with `_` in `data/` and `connectors/` are ignored.
 
-An app in a pp-toolkit project has its library components in `<app>/../../libraries/<Lib>/Src/Components/*.pa.yaml`, read like local components; other location: `--libraries <folder>`. Library not found: its instances are not typed ([support](support.md#components)).
+An app in a pp-toolkit project has its library components in `<app>/../../libraries/<Lib>/Src/Components/*.pa.yaml`, read like local components (or in the folder passed to `AppLoader.Load`). Library not found: its instances are not typed ([support](support.md#components)).
 
 ## Suites and cases
 
@@ -79,31 +79,4 @@ Operations:
 
 ## Running
 
-```
-dotnet run --project engine/src -- test <app folder> [--junit <file>] [--env <url> | --dataverse <url>] [--libraries <folder>]
-```
-
-| Option | Effect |
-|---|---|
-| `--junit <file>` | writes a JUnit report |
-| `--env <url>` | full live mode (below) |
-| `--dataverse <url>` | only the Dataverse tables read and written at this address (environment, or Dataworld locally); tabular tables in memory, connectors mocked |
-| `--libraries <folder>` | component libraries read from this folder, instead of `<app folder>/../../libraries` |
-
-Exit code: 0 all passed; 1 a case fails; 2 the app or its tests do not load (invalid YAML, test data or mocked responses that do not match the app: file and line or operation given), or JUnit report not written.
-
-Messages in French or English: `PP_LANG` (`fr`, `en`), otherwise the system language.
-
-### Live mode (`--env https://<org>.crm.dynamics.com`)
-
-> **Opening an app means running its code with your rights.** In live mode (`--env`, `--dataverse`), any app opened by the process — including a `.msapp` dropped on the `dev` page — reads and writes in the environment from its `OnStart`, without the consent Power Apps asks for. Only open trusted apps there; the command announces it at startup ("live mode: real writes to …").
-
-- The app's Dataverse tables read in the environment (Web API); tabular connector tables through the connector service, with the app's connection (reference in the `.msapr`) if it is active, otherwise the API's first active one. Instead of the test data, for each case (the app's data row limit at most without delegation).
-- Writes made in the source (`Patch`, `Collect`, `Remove`, `Relate`…). The data is **not** reset between cases: the tests create their own rows and delete them.
-- Refused write: `ErrorKind.Sync` error with the server message, in `Errors`.
-- Connectors called instead of the mocked responses, with an active connection of the environment, like Power Apps.
-- Authentication: `az` session in development; in CI, application user (`AZURE_TENANT_ID`, `AZURE_CLIENT_ID`, `AZURE_CLIENT_SECRET`, as with `DefaultAzureCredential`).
-
-### JUnit report
-
-One Test Studio suite per `<testsuite>`, one case per `<testcase>` (`classname`: the suite, `time`: duration), `<failure>` (step and message), `<skipped>` (skipped case). The case's traces (`Trace`), notifications (`Notify`) and `Launch` in `<system-out>`. `OnTestSuiteComplete` failure: case `OnTestSuiteComplete` as `<error>`. The file's folder is created if needed; no report if the app does not load.
+`TestLoader.Load(appDir, app.Data)` reads the `tests/` folder into `AppTests` (suites, global properties and `RunContext` pre-populated with `MemoryStore` and `SimulatedConnectors`), then `new TestRunner(app, tests).RunAsync()` runs the suites and produces a `SuiteReport` per suite ([testing](testing.md)). The host can replace the stores or connectors in `RunContext` to run the same suites against a live environment, and serializes the reports (console, JUnit, JSON).

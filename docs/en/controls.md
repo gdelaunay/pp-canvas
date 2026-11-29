@@ -13,6 +13,10 @@ Behavior of the controls: input, choice lists, galleries, forms, local component
 | `Runtime.Timers.cs` | virtual clock, timers |
 | `Runtime.Playback.cs` | `Audio`/`Video` players: state reported by the browser (`Time`, `Duration`, `Paused`), `OnStart`/`OnPause`/`OnEnd` |
 | `Runtime.Charts.cs` | charts: click reported by the browser (`ChartAsync`) → `Selected`, `SelectedItems`, `OnSelect`; `Items.*` columns projected at load (`AppLoader.ChartItems`: `__Labels`, `__SeriesN`, `SeriesLabels`) |
+| `Runtime.Containers.cs` | `GroupContainer` containers in `AutoLayout` or `GridLayout` |
+| `Runtime.Images.cs`, `ImageInfo.cs` | `Image` control: measurements (`OriginalWidth`, `OriginalHeight`, `EXIFOrientation`), PNG/JPEG/GIF/WebP/BMP/SVG header parsing |
+| `Runtime.Pdf.cs` | `PDFViewer` control (`Page`, `PageCount`, `Zoom`…) |
+| `Runtime.View3D.cs` | `ViewIn3D` control (`Selected`, `SelectedItems`, `ViewPoint`…) |
 
 ## Input
 

@@ -10,8 +10,6 @@ Operations of action connectors (Office 365 Users, custom connectors…) called 
 | `Typing/ConnectorFunction.cs` | operation → Power Fx function, `IConnectorHost` |
 | `Execution/Runtime.Connectors.cs` | call: arguments → JSON → service → value |
 | `Data/IConnectorService.cs` | `IConnectorService`, `SimulatedConnectors`, `ConnectorCase` |
-| `Data/ConnectorClient.cs` | live call |
-| `Data/Connections.cs` | environment connections ([stores](stores.md#connections)) |
 | `Testing/ConnectorData.cs` | `tests/connectors/*.yaml` → `SimulatedConnectors` ([testing](testing.md#mocked-responses)) |
 
 ## Typing
@@ -35,10 +33,10 @@ Operations of action connectors (Office 365 Users, custom connectors…) called 
 
 **`SimulatedConnectors`**: `cases[connector][operation]`: first `ConnectorCase` whose `Args` are contained in the arguments passed (`null`: any call). `Error`: `RejectedException`. No case: `RejectedException` "call not mocked", with the arguments.
 
-**`ConnectorClient`** (live): connection = `Connections.UrlAsync(connector.Api)`. Path without `/{connectionId}`, path / query (escaped) / header parameters, body fields as JSON (body of known size: the service refuses a stream). Default of the missing required parameters (`Content-Type` header). Error response: `RejectedException` (service message). Image: data URI.
+**Live call**: implementation of `IConnectorService` provided by the host (`RunContext.Connectors`).
 
 ## Extending
 
-- New parameter location: `ParamLocation`, `Wadl.Read`, `ConnectorClient.InvokeAsync`.
+- New parameter location: `ParamLocation`, `Wadl.Read` (and the host's HTTP adapter).
 - New response type: `ConnectorFunction.Type`, `Runtime.Value` (reading), `ConnectorData.Json` (mocking).
 - Other transport: an implementation of `IConnectorService` provided by `RunContext.Connectors`.

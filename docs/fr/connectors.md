@@ -10,8 +10,6 @@ Opérations des connecteurs d'action (Office 365 Users, connecteurs personnalis�
 | `Typing/ConnectorFunction.cs` | opération → fonction Power Fx, `IConnectorHost` |
 | `Execution/Runtime.Connectors.cs` | appel : arguments → JSON → service → valeur |
 | `Data/IConnectorService.cs` | `IConnectorService`, `SimulatedConnectors`, `ConnectorCase` |
-| `Data/ConnectorClient.cs` | appel en direct |
-| `Data/Connections.cs` | connexions de l'environnement ([stores](stores.md#connections)) |
 | `Testing/ConnectorData.cs` | `tests/connectors/*.yaml` → `SimulatedConnectors` ([testing](testing.md#réponses-simulées)) |
 
 ## Typage
@@ -35,10 +33,10 @@ Opérations des connecteurs d'action (Office 365 Users, connecteurs personnalis�
 
 **`SimulatedConnectors`** : `cases[connecteur][opération]` : premier `ConnectorCase` dont `Args` est contenu dans les arguments passés (`null` : tout appel). `Error` : `RejectedException`. Aucun cas : `RejectedException` « appel non simulé », avec les arguments.
 
-**`ConnectorClient`** (en direct) : connexion = `Connections.UrlAsync(connector.Api)`. Chemin sans `/{connectionId}`, paramètres de chemin / requête (échappés) / en-tête, champs du corps en JSON (corps de taille connue : le service refuse un flux). Défaut des paramètres obligatoires absents (en-tête `Content-Type`). Réponse en erreur : `RejectedException` (message du service). Image : data URI.
+**Appel en direct** : implémentation d'`IConnectorService` fournie par l'hôte (`RunContext.Connectors`).
 
 ## Étendre
 
-- Nouvel emplacement de paramètre : `ParamLocation`, `Wadl.Read`, `ConnectorClient.InvokeAsync`.
+- Nouvel emplacement de paramètre : `ParamLocation`, `Wadl.Read` (et l'adaptateur HTTP de l'hôte).
 - Nouveau type de réponse : `ConnectorFunction.Type`, `Runtime.Value` (lecture), `ConnectorData.Json` (simulation).
 - Autre transport : une implémentation d'`IConnectorService` fournie par `RunContext.Connectors`.

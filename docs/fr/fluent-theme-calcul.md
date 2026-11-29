@@ -105,7 +105,7 @@ Pour chaque L* cible `l` :
 
 **Aucune couleur de marque n'est recalculée.** Chaque token de marque pointe vers une teinte fixe de la rampe ; les neutres sont des gris fixes. Le Theme Designer ne modifie que deux tokens en sombre (voir plus bas).
 
-Côté runtime, ce niveau est celui du front : le moteur publie les 16 teintes (champ `theme` du protocole de l’hôte), et `frontend/react/src/theme.ts` les monte en `BrandVariants` pour le `FluentProvider` de l'app, en `createLightTheme` seulement — un thème moderne Power Apps garde son canvas clair. Le player pose les mêmes tokens (46 tokens de marque relevés, aucun écart au mapping ci-dessous, hex en majuscules pour `PowerAppsTheme` et en minuscules pour un thème personnalisé).
+Côté runtime, ce niveau est celui de l'UI de l'hôte : le moteur publie les 16 teintes (champ `theme` du protocole de l’hôte), et le front les monte en `BrandVariants` pour le `FluentProvider` de l'app, en `createLightTheme` seulement — un thème moderne Power Apps garde son canvas clair. Le player pose les mêmes tokens (46 tokens de marque relevés, aucun écart au mapping ci-dessous, hex en majuscules pour `PowerAppsTheme` et en minuscules pour un thème personnalisé).
 
 ### Mapping brand → tokens
 
@@ -165,7 +165,7 @@ Mécanismes propres à Power Apps, absents du Designer, relevés au player et po
 
 ## Apps de relevé
 
-Sept exports d'une même app (export **hors solution** : `manifest.json` + `Microsoft.PowerApps/apps/<id>/<guid>-document.msapp`, une archive aux mêmes entrées que le `.msapr` des fixtures, sans le préfixe `msapp/`). Seul le thème change de l'un à l'autre ; c'est la base des verdicts ci-dessus et de la fixture `engine/tests/fixtures/apps/Themes` (testée par `ThemeTests`).
+Sept exports d'une même app (export **hors solution** : `manifest.json` + `Microsoft.PowerApps/apps/<id>/<guid>-document.msapp`, une archive aux mêmes entrées que le `.msapr` des fixtures, sans le préfixe `msapp/`). Seul le thème change de l'un à l'autre ; c'est la base des verdicts ci-dessus et de la fixture `tests/fixtures/apps/Themes` (testée par `ThemeTests`).
 
 | Export | Thème actif | Ce qu'il établit |
 |---|---|---|
@@ -183,4 +183,4 @@ L'archive stocke clé, torsion, dynamisme, verrou, police et `ColorOverrides` �
 
 ## Reproduire
 
-Le port est dans `engine/src/Typing/BrandPalette.cs` (`Ramp`, `Brand`, `Locked`, `Foreground`) avec la table d'ancrage `reference/hue-snapping.json` (`hueToSnappingPointsMap`, 360 triplets). Reprendre telles quelles `colors/` (`csswg.ts`, `geometry.ts`, `hueMap.ts`, `palettes.ts`) et `getBrandTokensFromPalette` pour obtenir la même rampe ailleurs ; appliquer ensuite le §6 pour les mécanismes Power Apps. Côté front, `frontend/react/src/theme.ts` monte les teintes en thème Fluent (§3).
+Le port est dans `src/Typing/BrandPalette.cs` (`Ramp`, `Brand`, `Locked`, `Foreground`) avec la table d'ancrage `reference/hue-snapping.json` (`hueToSnappingPointsMap`, 360 triplets). Reprendre telles quelles `colors/` (`csswg.ts`, `geometry.ts`, `hueMap.ts`, `palettes.ts`) et `getBrandTokensFromPalette` pour obtenir la même rampe ailleurs ; appliquer ensuite le §6 pour les mécanismes Power Apps. Côté UI, l'hôte monte les teintes en thème Fluent (§3).

@@ -15,6 +15,7 @@
 | `Execution/Runtime.Functions.cs` | `InvokeMoreAsync` : autres fonctions canvas |
 | `Execution/ControlRecord.cs` | valeur d'un contrôle dans les formules |
 | `Execution/FormulaRewriter.cs` | réécritures avant exécution |
+| `Execution/JsonValues.cs` | conversion `FormulaValue` ↔ `JsonNode` (valeurs publiées, `SaveData` restauré) |
 
 Le dispatch des propriétés (`PropertyAsync`, `ComputePropertyAsync`) et les clés de cellule (`KeyAsync`) sont dans `Execution/Runtime.Controls.cs` ([controls](controls.md)).
 
@@ -27,7 +28,7 @@ Le dispatch des propriétés (`PropertyAsync`, `ComputePropertyAsync`) et les cl
 
 ## RunContext
 
-Réglages d'une exécution, fournis par [testing](testing.md) ou `Program` :
+Réglages d'une exécution, fournis par [testing](testing.md) ou par l'hôte :
 
 | Champ | Sens |
 |---|---|
@@ -37,6 +38,11 @@ Réglages d'une exécution, fournis par [testing](testing.md) ou `Program` :
 | `Store` | `Func<DataSource, ITableStore?>` : source des lignes ; absente, ou `null` pour une table : `MemoryStore` sur `Data` |
 | `Connectors` | `IConnectorService` ; absent : `SimulatedConnectors.Empty` (tout appel en erreur) |
 | `MediaUrl` | URL d'un média de l'app pour l'UI (une valeur d'`Image` qui nomme un média qui a des octets ; sans octets, blank) ; absente : le nom reste le nom |
+| `Associations` | associations N-N de départ (`SeedAssociation`), chargées dans `Associations` au `Reset` |
+| `ImageUrl` | URL d'une image de ligne (`ImageLink`, colonne image Dataverse) servie par l'hôte |
+| `Download` | téléchargement d'une image externe (`http`/`https`) par l'hôte pour les mesures du contrôle `Image` |
+| `Blob` | résolution d'un fichier déposé (`appres://blobmanager/…`) : `(Url, Name, ContentType, Content)` |
+| `SampleUrl` | URL de remplacement d'une ressource d'exemple du player (`/ctrllib/…`) |
 
 ## État
 
@@ -184,6 +190,6 @@ Réécrit le texte avant la liaison, par éditions sur les spans de l'arbre :
 - Fonction canvas : signature dans `CanvasLibrary`, effet dans `InvokeAsync` (état, navigation) ou `InvokeMoreAsync` (reste). Hors des deux : « non pris en charge ».
 - Propriété calculée : nouveau cas dans `ComputePropertyAsync`, avant la valeur saisie.
 - Réécriture : edit dans `FormulaRewriter.Rewrite` + collecte dans `Collector`.
-- Réglage d'exécution : champ de `RunContext`, rempli par `TestLoader` ou `Program`.
+- Réglage d'exécution : champ de `RunContext`, rempli par `TestLoader` ou par l'hôte.
 - État par cas : à vider dans `Reset()`.
 - État lu par une propriété : un atome, `Track` à la lecture, `Invalidate` à chaque écriture ; `CacheMatchesFullEvaluation` signale un oubli.
