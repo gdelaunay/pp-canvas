@@ -12,8 +12,10 @@
 - **`FICHE-RELEVES.md` (M1 à M4)** : `ModernAttachments` au-delà de `MaxAttachmentSize`, caméra et épingles de
   `ViewIn3D`. À relever dans Studio, puis reportés ici (catalogue, runtime) : la fiche se vide.
 
-# Plus tard
+# À venir
 
-- **0.1.5 — formules depuis le modèle du moteur** plutôt que par le scan Node de l'hôte. Bloqué par les formules que la
-  lib réécrit (`Items.Series1…9` des graphiques, `Order` des colonnes de tables) : il faut un mapping des offsets vers le
-  texte du YAML.
+## 0.1.5
+
+- **Formules depuis le modèle du moteur** (demande pp-toolkit) plutôt que par le scan Node de l'hôte. Bloqué par les
+  formules que la lib réécrit (`Items.Series1…9` des graphiques, `Order` des colonnes de tables) : il faut un mapping des
+  offsets vers le texte du YAML.
