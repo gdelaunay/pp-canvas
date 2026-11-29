@@ -10,8 +10,11 @@ Property types and default values of each canvas control: what `Loading` ([loadi
 | `reference/app-screen.json` | `App` and `Screen` | written by hand (pp-toolkit) |
 | `reference/studio/insert-pane.json` | Studio's Insert pane: categories, labels and type inserted by each entry, children inserted with their parent, catalog controls that Studio no longer inserts. Studio-specific: not read by the runtime, not embedded | observed in Studio 3.26112.12, on 20/11/2026 |
 | `reference/hue-snapping.json` | luminance anchor table of the theme computation (360 triplets), read by `Typing/BrandPalette` ([typing](typing.md#types)) | extracted from `microsoft/fluentui` |
+| `reference/icons-rendered.json` | the 180 pictograms of the classic `Icon` control. Not read by the engine, excluded from embedding, not packaged: the source of the observation, from which `classic-icons.ts` (pp-runtimes) is derived ([notices](../../THIRD-PARTY-NOTICES.md)) | traced from the web player |
 
-The three files at the root of `reference/` are embedded in the assembly (`EmbeddedResource` on `reference/*.json`, logical name `reference/<file>`); the first two are read by `Catalog`. `controls.json` and `app-screen.json` are maintained here; `hue-snapping.json` is a copy of `theme-designer/src/colors/hueMap.ts` (`hueToSnappingPointsMap`). The runtime does not generate them.
+Four files at the root of `reference/`, three of them embedded in the assembly (`EmbeddedResource` on `reference/*.json`, logical name `reference/<file>`, `icons-rendered.json` excluded); the first two are read by `Catalog`. `controls.json` and `app-screen.json` are maintained here; `hue-snapping.json` is a copy of `theme-designer/src/colors/hueMap.ts` (`hueToSnappingPointsMap`). The runtime does not generate them.
+
+Two delivery paths, not to be confused: **embedding** in `Pp.Canvas.dll` — `controls.json` and `app-screen.json` read by `Catalog`, `hue-snapping.json` by `Typing/BrandPalette` — and **free files** in the package (`contentFiles/any/any/reference/…`, copied into the consumer's output directory) for non-.NET hosts: `controls.json` (pp-runtimes' front-end tests) and `reference/studio/insert-pane.json` (a future pp-studio), the latter not embedded. Same file, same build: the two paths cannot drift apart.
 
 ## Origin
 

@@ -48,7 +48,7 @@ node scripts/i18n-test.mjs
 
 On `v*` tag ([release.yml](.github/workflows/release.yml)): checks that the tag matches `<Version>` in the csproj files and runs the test suite, then packs, pushes **two packages** to the [Forgejo NuGet feed](https://forgejo.gdelaunay.fr/gdelaunay/-/packages) and creates the release with the `.nupkg` assets:
 
-- **`Pp.Canvas`** — the library.
+- **`Pp.Canvas`** — the library. It also ships the catalog as free files (`contentFiles/any/any/reference/controls.json`, plus `reference/studio/insert-pane.json`), copied into the output directory: that is the path for non-.NET consumers, embedding remaining the runtime's.
 - **`Pp.Canvas.Fixtures`** — the test fixtures (`fixtures/apps`, `fixtures/libraries`) as a pure content package: consumers (pp-runtimes) run their host tests against the single source, via a plain `PackageReference` — the files are copied into the output directory (`AppContext.BaseDirectory/fixtures/apps/…`).
 
 ---

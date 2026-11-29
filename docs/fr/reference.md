@@ -10,8 +10,11 @@ Types et valeurs par défaut des propriétés de chaque contrôle canvas : ce qu
 | `reference/app-screen.json` | `App` et `Screen` | écrit à la main (pp-toolkit) |
 | `reference/studio/insert-pane.json` | volet Insérer de Studio : catégories, libellés et type inséré par chaque entrée, enfants insérés avec leur parent, contrôles du catalogue que Studio n'insère plus. Propre à Studio : non lu par le runtime, non embarqué | relevé dans Studio 3.26112.12, le 20/11/2026 |
 | `reference/hue-snapping.json` | table d'ancrage de luminance du calcul de thème (360 triplets), lue par `Typing/BrandPalette` ([typing](typing.md#types)) | extraite de `microsoft/fluentui` |
+| `reference/icons-rendered.json` | 180 pictogrammes du contrôle `Icon` classic. Non lu par le moteur, exclu de l'embarquement, hors paquet : la source du relevé, dont `classic-icons.ts` (pp-runtimes) est le dérivé ([notices](../../THIRD-PARTY-NOTICES.md)) | tracé depuis le player web |
 
-Les trois fichiers à la racine de `reference/` sont embarqués dans l'assembly (`EmbeddedResource` sur `reference/*.json`, nom logique `reference/<fichier>`) ; les deux premiers sont lus par `Catalog`. `controls.json` et `app-screen.json` sont maintenus ici ; `hue-snapping.json` est une copie de `theme-designer/src/colors/hueMap.ts` (`hueToSnappingPointsMap`). Le runtime ne les génère pas.
+Quatre fichiers à la racine de `reference/`, trois embarqués dans l'assembly (`EmbeddedResource` sur `reference/*.json`, nom logique `reference/<fichier>`, `icons-rendered.json` exclu) ; les deux premiers sont lus par `Catalog`. `controls.json` et `app-screen.json` sont maintenus ici ; `hue-snapping.json` est une copie de `theme-designer/src/colors/hueMap.ts` (`hueToSnappingPointsMap`). Le runtime ne les génère pas.
+
+Deux voies de livraison, à ne pas confondre : l'**embarquement** dans `Pp.Canvas.dll` — `controls.json` et `app-screen.json` lus par `Catalog`, `hue-snapping.json` par `Typing/BrandPalette` — et les **fichiers libres** du paquet (`contentFiles/any/any/reference/…`, copiés dans le dossier de sortie du consommateur) pour les hôtes hors .NET : `controls.json` (les tests du front de pp-runtimes) et `reference/studio/insert-pane.json` (un futur pp-studio), ce dernier n'étant pas embarqué. Un même fichier, un même build : les deux voies ne peuvent pas diverger.
 
 ## Origine
 

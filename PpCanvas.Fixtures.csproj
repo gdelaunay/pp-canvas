@@ -13,7 +13,7 @@
          contentFiles (any/any) valent pour tout TFM consommateur, netstandard2.0 inclus. -->
     <NoWarn>$(NoWarn);NU5128</NoWarn>
     <!-- Même numéro que Pp.Canvas : gate de release sur un seul version (release.yml) -->
-    <Version>0.1.2</Version>
+    <Version>0.1.3</Version>
   </PropertyGroup>
 
   <ItemGroup>
