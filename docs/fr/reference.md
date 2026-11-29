@@ -14,7 +14,7 @@ Types et valeurs par défaut des propriétés de chaque contrôle canvas : ce qu
 
 Quatre fichiers à la racine de `reference/`, trois embarqués dans l'assembly (`EmbeddedResource` sur `reference/*.json`, nom logique `reference/<fichier>`, `icons-rendered.json` exclu) ; les deux premiers sont lus par `Catalog`. `controls.json` et `app-screen.json` sont maintenus ici ; `hue-snapping.json` est une copie de `theme-designer/src/colors/hueMap.ts` (`hueToSnappingPointsMap`). Le runtime ne les génère pas.
 
-Deux voies de livraison, à ne pas confondre : l'**embarquement** dans `Pp.Canvas.dll` — `controls.json` et `app-screen.json` lus par `Catalog`, `hue-snapping.json` par `Typing/BrandPalette` — et les **fichiers libres** du paquet (`contentFiles/any/any/reference/…`, copiés dans le dossier de sortie du consommateur) pour les hôtes hors .NET : `controls.json` (les tests du front de pp-runtimes) et `reference/studio/insert-pane.json` (un futur pp-studio), ce dernier n'étant pas embarqué. Un même fichier, un même build : les deux voies ne peuvent pas diverger.
+Deux voies de livraison, à ne pas confondre : l'**embarquement** dans `Pp.Canvas.dll` — `controls.json` et `app-screen.json` lus par `Catalog`, `hue-snapping.json` par `Typing/BrandPalette` — et les **fichiers libres** du paquet (`contentFiles/any/any/reference/…`, copiés dans le dossier de sortie du consommateur) pour les hôtes hors .NET : `controls.json`, `app-screen.json` et `reference/studio/insert-pane.json` (un futur pp-studio), ce dernier n'étant pas embarqué. Un même fichier, un même build : les deux voies ne peuvent pas diverger.
 
 ## Origine
 

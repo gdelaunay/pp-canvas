@@ -34,7 +34,7 @@ Lecture de `tests/` d'une app et exécution des suites Test Studio, puis les tes
 
 ## Réponses simulées
 
-`ConnectorData.Load(appDir, data)` : `tests/connectors/*.yaml` (fichiers `_…` ignorés), un fichier par connecteur : `Connector` (nom dans l'app ou de l'API, défaut : nom du fichier), `Operations` : une opération = un cas ou une liste de cas `{ Args?, Response?, Error? }`. Vérifié d'après la WADL de l'app : opération, paramètres de `Args`, `Response` converti (`Json`) vers le type de la réponse (texte, nombre, booléen, date, record, table ; objet non typé : valeurs devinées). Erreurs levées ensemble.
+`ConnectorData.Load(appDir, data)` : `tests/connectors/*.yaml` (fichiers `_…` ignorés), un fichier par connecteur : `Connector` (nom dans l'app ou de l'API, défaut : nom du fichier), `Operations` : une opération = un cas ou une liste de cas `{ Args?, Response?, Error? }`. Vérifié d'après la WADL de l'app : opération, paramètres de `Args`, `Response` converti (`Json`) vers le type de la réponse (texte, nombre, booléen, date, record, table ; objet non typé : valeurs devinées). Erreurs levées ensemble (`InvalidDataException`) : le message les met toutes à la suite, la liste par entrée est dans `Data["Errors"]`.
 
 ## TestRunner
 

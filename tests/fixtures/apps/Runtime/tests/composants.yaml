@@ -1,4 +1,4 @@
-# Composant local à deux instances, composant de bibliothèque (fixtures/libraries/LibTest) (dotnet test engine)
+# Composant local à deux instances, composant de bibliothèque (fixtures/libraries/pptst_libtest) (dotnet test engine)
 Suite: Composants
 Cases:
   - Name: Entrées, sortie et InputFunction par instance

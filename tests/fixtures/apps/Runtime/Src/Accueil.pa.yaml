@@ -73,7 +73,7 @@ Screens:
       - etqA:
           Control: CanvasComponent
           ComponentName: cmpEtiquette
-          ComponentLibraryUniqueName: LibTest
+          ComponentLibraryUniqueName: pptst_libtest
           Properties:
             Libelle: ="Bonjour"
             X: =20
@@ -83,7 +83,7 @@ Screens:
       - etqB:
           Control: CanvasComponent
           ComponentName: cmpEtiquette
-          ComponentLibraryUniqueName: LibTest
+          ComponentLibraryUniqueName: pptst_libtest
           Properties:
             X: =330
             Y: =360

@@ -1,7 +1,7 @@
 // Messages en français (langue de référence, écrits dans le code) ou en anglais (en.json, embarqué).
-// Langue : CultureInfo.CurrentUICulture, français si c'est du français, anglais sinon. Au démarrage : PP_LANG (fr ou en),
-// sinon celle du système (UseTerminalLanguage) ; dans le runtime de dev, celle du navigateur pour chaque requête et chaque
-// session (Accept-Language, Hosting/DevServer).
+// Langue : CultureInfo.CurrentUICulture, français si c'est du français, anglais sinon. Au démarrage : PP_LANG (fr ou en)
+// appliqué par la lib elle-même (premier message), sinon celle du système (UseTerminalLanguage) ; dans le runtime de dev,
+// celle du navigateur pour chaque requête et chaque session (Accept-Language, Hosting/DevServer).
 // T($"texte {a}") : la clé est le texte français, valeurs remplacées par {0}, {1}… ; texte absent du catalogue : français.
 // Toujours avec $, même sans valeur : T n'accepte qu'une chaîne interpolée (FormattableString).
 global using static PpCanvas.I18n;
@@ -18,12 +18,16 @@ static class I18n
     static CultureInfo? _terminal;
     public static CultureInfo Terminal => _terminal ?? CultureInfo.DefaultThreadCurrentUICulture ?? CultureInfo.InstalledUICulture;
 
-    public static void UseTerminalLanguage()
+    // PP_LANG (fr, en) avant la culture du système, dès le premier message : l'hôte n'a rien à appeler pour échapper
+    // à la langue du système (anglais sur Linux, français sur Windows, mêmes apps)
+    static I18n()
     {
         if (Environment.GetEnvironmentVariable("PP_LANG") is { Length: > 0 } lang)
             CultureInfo.DefaultThreadCurrentUICulture = CultureInfo.CurrentUICulture = Of(lang);
-        _terminal = CultureInfo.CurrentUICulture;
     }
+
+    // Culture du terminal figée à l'appel (CLI, journal du runtime de dev) ; hors CLI (tests), celle des fils
+    public static void UseTerminalLanguage() => _terminal = CultureInfo.CurrentUICulture;
 
     // fr, fr-CA… → français ; toute autre langue → anglais
     public static CultureInfo Of(string lang) => lang.StartsWith("fr", StringComparison.OrdinalIgnoreCase) ? French : English;

@@ -36,10 +36,10 @@ The host builds RunContext and consumes Publication (raw values; JSON packaging 
 - Model in immutable `record`s; logical names everywhere, display names resolved at typing.
 - Formulas in en-US syntax (`pa.yaml` sources), whatever the locale.
 - App locale (`Runtime.Culture`): the one of the evaluation (`Language()`, `Text`, `Value`, `Calendar.*`) and of values converted to text; without a host, fr-FR, the locale of the observations.
-- Messages in French or English (`I18n.cs`): `T($"…")`, whose key is the French text written in the code, English coming from `en.json` (embedded); Power Fx messages in the same language (`ErrorCulture`). Language: `CultureInfo.CurrentUICulture`, French or else English; set at startup by `PP_LANG` (`fr`, `en`), else by the system. What stays French whatever the language: the texts observed in Power Apps that the app reads ("Le champ « X » est obligatoire.", notified network errors). `node scripts/i18n-test.mjs` checks that every text is translated (`--write` adds the missing ones to `en.json`).
+- Messages in French or English (`I18n.cs`): `T($"…")`, whose key is the French text written in the code, English coming from `en.json` (embedded); Power Fx messages in the same language (`ErrorCulture`). Language: `CultureInfo.CurrentUICulture`, French or else English; `PP_LANG` (`fr`, `en`) applied by the library from the first message, else by the system. What stays French whatever the language: the texts observed in Power Apps that the app reads ("Le champ « X » est obligatoire.", notified network errors). `node scripts/i18n-test.mjs` checks that every text is translated (`--write` adds the missing ones to `en.json`).
 - Runtime-only functions: `__` prefix (`__Set`, `__Track`, `__Query`, `__Aggregate`).
 - Source error (refused write, connector call): `RejectedException`, rendered as a Power Fx error by the runtime, like a network failure. Any other exception is an engine fault: rendered too as an error so the app keeps running, but kept in `Runtime.Faults` (typing included, `AppTypes.Faults`).
-- Loading: all test data errors raised together, with file and line (`InvalidDataException`).
+- Loading: all test data errors raised together, with file and line (`InvalidDataException`); for simulated connector responses, the per-entry list is in `Data["Errors"]`.
 
 ## Where to change for…
 

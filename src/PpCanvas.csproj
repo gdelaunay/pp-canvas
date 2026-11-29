@@ -6,7 +6,7 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <AssemblyName>Pp.Canvas</AssemblyName>
     <RootNamespace>PpCanvas</RootNamespace>
-    <Version>0.1.3</Version>
+    <Version>0.1.4</Version>
     <Authors>gdelaunay</Authors>
     <Description>Moteur sémantique des canvas apps — chargement, typage, évaluation réactive, Test Studio.</Description>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
@@ -56,6 +56,11 @@
       <PackagePath>contentFiles/any/any/reference</PackagePath>
       <PackageCopyToOutput>true</PackageCopyToOutput>
     </Content>
+    <Content Include="../reference/app-screen.json">
+      <Pack>true</Pack>
+      <PackagePath>contentFiles/any/any/reference</PackagePath>
+      <PackageCopyToOutput>true</PackageCopyToOutput>
+    </Content>
     <Content Include="../reference/studio/insert-pane.json">
       <Pack>true</Pack>
       <PackagePath>contentFiles/any/any/reference/studio</PackagePath>
@@ -68,8 +73,9 @@
     <!-- Hôte headless du toolkit : AppLoader, AppTypes, StudioEngine, CanvasLibrary, TestRunner (même patron que le fork,
          qui ouvre ses internes à Pp.Canvas) -->
     <InternalsVisibleTo Include="PpFx" />
-    <!-- pp-runtimes : l'exe pp-canvas et ses tests hôte (Data réseau, dev server, CLI) consomment les internes de la lib -->
-    <InternalsVisibleTo Include="pp-canvas" />
+    <!-- pp-runtimes : l'hôte headless et ses tests (Data réseau, dev server, CLI) consomment les internes de la lib.
+         Son exe s'appelle pp-canvas-runtime (l'ancien nom, pp-canvas, est sorti en 0.1.4). -->
+    <InternalsVisibleTo Include="pp-canvas-runtime" />
     <InternalsVisibleTo Include="PpCanvas.Tests" />
   </ItemGroup>
 

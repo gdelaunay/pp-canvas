@@ -34,7 +34,7 @@ Reading an app's `tests/` and running the Test Studio suites, then the tests of 
 
 ## Mocked responses
 
-`ConnectorData.Load(appDir, data)`: `tests/connectors/*.yaml` (`_…` files ignored), one file per connector: `Connector` (name in the app or of the API, default: file name), `Operations`: an operation = a case or a list of cases `{ Args?, Response?, Error? }`. Checked against the app's WADL: operation, parameters of `Args`, `Response` converted (`Json`) to the response type (text, number, boolean, date, record, table; untyped object: guessed values). Errors raised together.
+`ConnectorData.Load(appDir, data)`: `tests/connectors/*.yaml` (`_…` files ignored), one file per connector: `Connector` (name in the app or of the API, default: file name), `Operations`: an operation = a case or a list of cases `{ Args?, Response?, Error? }`. Checked against the app's WADL: operation, parameters of `Args`, `Response` converted (`Json`) to the response type (text, number, boolean, date, record, table; untyped object: guessed values). Errors raised together (`InvalidDataException`): the message puts them all one after another, the per-entry list is in `Data["Errors"]`.
 
 ## TestRunner
 

@@ -36,10 +36,10 @@ L'hôte construit RunContext et consomme Publication (valeurs brutes ; empaqueta
 - Modèle en `record` immuables ; noms logiques partout, noms d'affichage résolus au typage.
 - Formules en syntaxe en-US (sources `pa.yaml`), quelle que soit la locale.
 - Locale de l'app (`Runtime.Culture`) : celle de l'évaluation (`Language()`, `Text`, `Value`, `Calendar.*`) et des valeurs converties en texte ; sans hôte, fr-FR, la locale des relevés.
-- Messages en français ou en anglais (`I18n.cs`) : `T($"…")`, dont la clé est le texte français écrit dans le code, l'anglais venant de `en.json` (embarqué) ; messages de Power Fx dans la même langue (`ErrorCulture`). Langue : `CultureInfo.CurrentUICulture`, française ou sinon anglaise ; fixée au démarrage par `PP_LANG` (`fr`, `en`), sinon par le système. Restent en français, quelle que soit la langue, les textes relevés dans Power Apps que l'app lit (« Le champ « X » est obligatoire. », erreurs réseau notifiées). `node scripts/i18n-test.mjs` vérifie que chaque texte est traduit (`--write` ajoute les manquants à `en.json`).
+- Messages en français ou en anglais (`I18n.cs`) : `T($"…")`, dont la clé est le texte français écrit dans le code, l'anglais venant de `en.json` (embarqué) ; messages de Power Fx dans la même langue (`ErrorCulture`). Langue : `CultureInfo.CurrentUICulture`, française ou sinon anglaise ; `PP_LANG` (`fr`, `en`) appliqué par la lib dès le premier message, sinon celle du système. Restent en français, quelle que soit la langue, les textes relevés dans Power Apps que l'app lit (« Le champ « X » est obligatoire. », erreurs réseau notifiées). `node scripts/i18n-test.mjs` vérifie que chaque texte est traduit (`--write` ajoute les manquants à `en.json`).
 - Fonctions du runtime seulement : préfixe `__` (`__Set`, `__Track`, `__Query`, `__Aggregate`).
 - Erreur d'une source (écriture refusée, appel de connecteur) : `RejectedException`, rendue en erreur Power Fx par le runtime, comme une panne du réseau. Toute autre exception est une panne du moteur : rendue elle aussi en erreur pour ne pas arrêter l'app, mais gardée dans `Runtime.Faults` (typage compris, `AppTypes.Faults`).
-- Chargement : toutes les erreurs de données de test levées ensemble, avec fichier et ligne (`InvalidDataException`).
+- Chargement : toutes les erreurs de données de test levées ensemble, avec fichier et ligne (`InvalidDataException`) ; pour les réponses simulées des connecteurs, la liste par entrée est dans `Data["Errors"]`.
 
 ## Où toucher pour…
 

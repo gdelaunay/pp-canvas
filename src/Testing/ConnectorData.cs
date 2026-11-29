@@ -24,6 +24,10 @@ namespace PpCanvas.Testing;
 
 static class ConnectorData
 {
+    // Erreurs par entrée des réponses simulées, dans InvalidDataException.Data (InvalidDataException est sealed : pas de
+    // type dédié). Un hôte les rapporte une par une ; le message les met aussi toutes à la suite.
+    public const string ErrorsKey = "Errors";
+
     public static SimulatedConnectors Load(string appDir, AppData data)
     {
         var dir = Path.Combine(appDir, "tests", "connectors");
@@ -71,7 +75,12 @@ static class ConnectorData
             }
             result[connector.Name] = operations;
         }
-        if (errors.Count > 0) throw new InvalidDataException(T($"Réponses simulées invalides :\n{string.Join("\n", errors.Select(e => $"  {e}"))}"));
+        if (errors.Count > 0)
+        {
+            var exception = new InvalidDataException(T($"Réponses simulées invalides :\n{string.Join("\n", errors.Select(e => $"  {e}"))}"));
+            exception.Data[ErrorsKey] = (IReadOnlyList<string>)errors;
+            throw exception;
+        }
         return new SimulatedConnectors(result);
     }
 

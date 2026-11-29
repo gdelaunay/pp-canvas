@@ -14,7 +14,7 @@ Property types and default values of each canvas control: what `Loading` ([loadi
 
 Four files at the root of `reference/`, three of them embedded in the assembly (`EmbeddedResource` on `reference/*.json`, logical name `reference/<file>`, `icons-rendered.json` excluded); the first two are read by `Catalog`. `controls.json` and `app-screen.json` are maintained here; `hue-snapping.json` is a copy of `theme-designer/src/colors/hueMap.ts` (`hueToSnappingPointsMap`). The runtime does not generate them.
 
-Two delivery paths, not to be confused: **embedding** in `Pp.Canvas.dll` — `controls.json` and `app-screen.json` read by `Catalog`, `hue-snapping.json` by `Typing/BrandPalette` — and **free files** in the package (`contentFiles/any/any/reference/…`, copied into the consumer's output directory) for non-.NET hosts: `controls.json` (pp-runtimes' front-end tests) and `reference/studio/insert-pane.json` (a future pp-studio), the latter not embedded. Same file, same build: the two paths cannot drift apart.
+Two delivery paths, not to be confused: **embedding** in `Pp.Canvas.dll` — `controls.json` and `app-screen.json` read by `Catalog`, `hue-snapping.json` by `Typing/BrandPalette` — and **free files** in the package (`contentFiles/any/any/reference/…`, copied into the consumer's output directory) for non-.NET hosts: `controls.json`, `app-screen.json` and `reference/studio/insert-pane.json` (a future pp-studio), the latter not embedded. Same file, same build: the two paths cannot drift apart.
 
 ## Origin
 
