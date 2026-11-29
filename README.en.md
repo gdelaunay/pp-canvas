@@ -46,7 +46,10 @@ node scripts/i18n-test.mjs
 
 ## Publishing
 
-On `v*` tag ([release.yml](.github/workflows/release.yml)): checks that the tag matches `<Version>` in `src/PpCanvas.csproj` and runs the test suite, then packs `Pp.Canvas`, pushes to the [Forgejo NuGet feed](https://forgejo.gdelaunay.fr/gdelaunay/-/packages) and creates the release with the `.nupkg` asset.
+On `v*` tag ([release.yml](.github/workflows/release.yml)): checks that the tag matches `<Version>` in the csproj files and runs the test suite, then packs, pushes **two packages** to the [Forgejo NuGet feed](https://forgejo.gdelaunay.fr/gdelaunay/-/packages) and creates the release with the `.nupkg` assets:
+
+- **`Pp.Canvas`** — the library.
+- **`Pp.Canvas.Fixtures`** — the test fixtures (`fixtures/apps`, `fixtures/libraries`) as a pure content package: consumers (pp-runtimes) run their host tests against the single source, via a plain `PackageReference` — the files are copied into the output directory (`AppContext.BaseDirectory/fixtures/apps/…`).
 
 ---
 

@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <IncludeBuildOutput>false</IncludeBuildOutput>
+    <EnableDefaultItems>false</EnableDefaultItems>
+    <PackageId>Pp.Canvas.Fixtures</PackageId>
+    <Description>Fixtures des tests de Pp.Canvas : apps et librairies exportées (fixtures/apps, fixtures/libraries), source unique pour les suites hôtes.</Description>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <!-- Même numéro que Pp.Canvas : gate de release sur un seul version (release.yml) -->
+    <Version>0.1.1</Version>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Paquet de contenu pur : les fixtures des tests de la lib, livrées en contentFiles
+         (any/any, copiées dans le dossier de sortie du consommateur). Les chemins sources
+         ne bougent pas : tests/fixtures reste lu par la suite locale, le paquet les embarque
+         telles quelles sous fixtures/apps et fixtures/libraries. -->
+    <Content Include="tests/fixtures/apps/**/*">
+      <Pack>true</Pack>
+      <PackagePath>contentFiles/any/any/fixtures/apps</PackagePath>
+      <PackageCopyToOutput>true</PackageCopyToOutput>
+    </Content>
+    <Content Include="tests/fixtures/libraries/**/*">
+      <Pack>true</Pack>
+      <PackagePath>contentFiles/any/any/fixtures/libraries</PackagePath>
+      <PackageCopyToOutput>true</PackageCopyToOutput>
+    </Content>
+  </ItemGroup>
+
+</Project>

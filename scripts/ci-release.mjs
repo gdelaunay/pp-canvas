@@ -39,11 +39,14 @@ const headers = {
 const version = tag.replace(/^v/, '')
 const feed = `${server}/api/packages/${repo.split('/')[0]}/nuget/index.json`
 const body = [
-  `Paquet NuGet \`Pp.Canvas\` en version \`${version}\`.`,
+  `Paquets NuGet \`Pp.Canvas\` et \`Pp.Canvas.Fixtures\` en version \`${version}\`.`,
   '',
   '```xml',
   `<PackageReference Include="Pp.Canvas" Version="[${version}]" />`,
+  `<PackageReference Include="Pp.Canvas.Fixtures" Version="[${version}]" />`,
   '```',
+  '',
+  `\`Pp.Canvas.Fixtures\` livre les fixtures des tests (\`fixtures/apps\`, \`fixtures/libraries\`) en contentFiles copiées dans le dossier de sortie du consommateur — source unique pour les suites hôtes, sans copie de fichiers.`,
   '',
   `Source : \`${feed}\` — voir le README pour la configuration NuGet.`,
   '',

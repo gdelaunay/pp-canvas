@@ -9,3 +9,5 @@ _reference/
 _packages/
 migration-runtimes.md
 migration-toolkit.md
+artifacts/
+*.binlog
