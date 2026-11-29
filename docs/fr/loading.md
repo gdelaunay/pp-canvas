@@ -7,7 +7,7 @@ Lit un dossier d'app en `CanvasApp` ([modèle](model.md)). [Retour](README.md)
 | Fichier | Rôle |
 |---|---|
 | `Loading/AppLoader.cs` | `Src/*.pa.yaml` et composants des bibliothèques → éléments ; les quatre formes d'app |
-| `Loading/Staging.cs` | octets sans chemin durable (dépôt de la page, `.msapp` extrait d'un `.zip`) → cache par empreinte ([hosting](hosting.md#http-de-lhôte)) |
+| `Loading/Staging.cs` | octets sans chemin durable (dépôt de la page, `.msapp` extrait d'un `.zip`) → cache par empreinte, où l’hôte dépose |
 | `Loading/Catalog.cs` | catalogue des contrôles (`reference/controls.json`, `app-screen.json`, embarqués) |
 | `Loading/Msapr.cs` | archive `.msapr` → `AppData`, `AppLayout` et `Media` |
 | `Loading/Cdp.cs` | table d'un connecteur tabulaire → `DataSource` |
@@ -15,7 +15,7 @@ Lit un dossier d'app en `CanvasApp` ([modèle](model.md)). [Retour](README.md)
 
 ## Formes d'une app
 
-`AppLoader.Load(chemin, libraries?)` ouvre quatre formes, et `LooksLikeApp(dossier)` dit si un chemin est l'une d'elles — la même règle sert à l'explorateur de la page ([hosting](hosting.md#http-de-lhôte)) : ce qu'il marque ouvrable s'ouvre, rien de plus.
+`AppLoader.Load(chemin, libraries?)` ouvre quatre formes, et `LooksLikeApp(dossier)` dit si un chemin est l'une d'elles — la même règle sert à l'explorateur d'un hôte : ce qu'il marque ouvrable s'ouvre, rien de plus.
 
 | Forme | Lecture |
 |---|---|

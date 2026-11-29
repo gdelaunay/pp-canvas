@@ -111,7 +111,7 @@ The result goes through `Coerce`: simple value → text, record and table brough
 
 ## Publication
 
-`Runtime.Publish.cs`. `OnUpdate(Publication)`: the listening UI receives one batch per action, nothing if nothing changed. Wire format: [protocol](https://forgejo.gdelaunay.fr/gdelaunay/pp-runtimes/src/branch/main/canvas/docs/en/protocol.md).
+`Runtime.Publish.cs`. `OnUpdate(Publication)`: the listening UI receives one batch per action, nothing if nothing changed. Wire format: host protocol.
 
 - `Screen`: new screen (or UI plugged in meanwhile), the batch then carries the whole screen; `Rows`: identities of the rows of each gallery and each list in `Items` order (key: gallery and enclosing rows, `galSous#@1`; list: like its properties, without property); `Selected`: identities of the selected rows (`SelectedIdsAsync`; list: `Items` rows with the same value); `Props`: values, by cell key.
 - Published properties: those that render, of the App and of the current screen; not the records and tables (`Items`, `Selected`, `AllItems` of a gallery, `Item` of a form), except `Items` of a list (its selection: `Selected`). Gallery controls row by row; properties of a gallery outside its rows (`OutsideRows`: `Items`, `Default`, formula without `ThisItem`) or per row; component controls per instance.
@@ -138,7 +138,7 @@ The result goes through `Coerce`: simple value → text, record and table brough
 | `Navigate`, `Back` | `OnHidden`, history, context, `OnVisible`, timers |
 | `UpdateContext` | context of the current screen |
 | `Notify`, `Assert` | `Notifications`, `AssertFailures` |
-| `SetFocus` | target published in the batch (`focus`) when the control can receive the focus: `TabIndex` published at 0 or more, current screen, not a gallery nor a template control outside its row; otherwise no effect, no error ([support](https://forgejo.gdelaunay.fr/gdelaunay/pp-runtimes/src/branch/main/canvas/docs/en/support.md#focus-and-accessible-names)) |
+| `SetFocus` | target published in the batch (`focus`) when the control can receive the focus: `TabIndex` published at 0 or more, current screen, not a gallery nor a template control outside its row; otherwise no effect, no error ([support](support.md#functions)) |
 | `Copy`, `Download`, `Print` | effect published in the batch (`Publication.Effects`, `effects` field), played by the UI |
 | `Concurrent`, `Exit`, `RequestHide`, `Enable`, `Disable` | no effect |
 

@@ -57,4 +57,4 @@ Contraintes : `Required`, `MaxLength`, `MinValue`, `MaxValue`. Autres : `Default
 ## Étendre
 
 - Nouvelle information sur un élément : champ de `Element`, rempli dans `AppLoader.Add`.
-- Nouveau type de colonne : valeur de `Column.Type`, puis voir « Type de colonne » dans [engine](https://forgejo.gdelaunay.fr/gdelaunay/pp-runtimes/src/branch/main/canvas/docs/en/engine.md#où-toucher-pour).
+- Nouveau type de colonne : valeur de `Column.Type`, puis voir « Type de colonne » dans [README](README.md#où-toucher-pour…).

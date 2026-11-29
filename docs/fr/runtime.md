@@ -111,7 +111,7 @@ Le résultat passe par `Coerce` : valeur simple → texte, record et table ramen
 
 ## Publication
 
-`Runtime.Publish.cs`. `OnUpdate(Publication)` : l'UI à l'écoute reçoit un lot par action, rien si rien n'a changé. Format sur le fil : [protocole](https://forgejo.gdelaunay.fr/gdelaunay/pp-runtimes/src/branch/main/canvas/docs/en/protocol.md).
+`Runtime.Publish.cs`. `OnUpdate(Publication)` : l'UI à l'écoute reçoit un lot par action, rien si rien n'a changé. Format sur le fil : protocole de l’hôte.
 
 - `Screen` : nouvel écran (ou UI branchée en cours), le lot porte alors tout l'écran ; `Rows` : identités des lignes de chaque galerie et de chaque liste dans l'ordre de `Items` (clé : galerie et lignes englobantes, `galSous#@1` ; liste : comme ses propriétés, sans propriété) ; `Selected` : identités des lignes sélectionnées (`SelectedIdsAsync` ; liste : lignes de `Items` de même valeur) ; `Props` : valeurs, par clé de cellule.
 - Propriétés publiées : celles qui se rendent, de l'App et de l'écran courant ; pas les records et tables (`Items`, `Selected`, `AllItems` d'une galerie, `Item` d'un formulaire), sauf `Items` d'une liste (sa sélection : `Selected`). Contrôles de galerie ligne par ligne ; propriétés d'une galerie hors de ses lignes (`OutsideRows` : `Items`, `Default`, formule sans `ThisItem`) ou par ligne ; contrôles d'un composant par instance.
@@ -138,7 +138,7 @@ Le résultat passe par `Coerce` : valeur simple → texte, record et table ramen
 | `Navigate`, `Back` | `OnHidden`, historique, contexte, `OnVisible`, timers |
 | `UpdateContext` | contexte de l'écran en cours |
 | `Notify`, `Assert` | `Notifications`, `AssertFailures` |
-| `SetFocus` | cible publiée dans le lot (`focus`) quand le contrôle peut recevoir le focus : `TabIndex` publié à 0 ou plus, écran courant, pas une galerie ni un contrôle de modèle hors de sa ligne ; sinon sans effet, sans erreur ([support](https://forgejo.gdelaunay.fr/gdelaunay/pp-runtimes/src/branch/main/canvas/docs/en/support.md#focus-et-noms-accessibles)) |
+| `SetFocus` | cible publiée dans le lot (`focus`) quand le contrôle peut recevoir le focus : `TabIndex` publié à 0 ou plus, écran courant, pas une galerie ni un contrôle de modèle hors de sa ligne ; sinon sans effet, sans erreur ([support](support.md#fonctions)) |
 | `Copy`, `Download`, `Print` | effet publié dans le lot (`Publication.Effects`, champ `effects`), joué par l'UI |
 | `Concurrent`, `Exit`, `RequestHide`, `Enable`, `Disable` | sans effet |
 

@@ -7,7 +7,7 @@ Reads an app folder into a `CanvasApp` ([model](model.md)). [Back](README.md)
 | File | Role |
 |---|---|
 | `Loading/AppLoader.cs` | `Src/*.pa.yaml` and library components → elements; the four app shapes |
-| `Loading/Staging.cs` | bytes without a durable path (page drop, `.msapp` extracted from a `.zip`) → cache by hash ([hosting](hosting.md#host-http)) |
+| `Loading/Staging.cs` | bytes without a durable path (page drop, `.msapp` extracted from a `.zip`) → cache by hash, where the host deposits |
 | `Loading/Catalog.cs` | control catalog (`reference/controls.json`, `app-screen.json`, embedded) |
 | `Loading/Msapr.cs` | `.msapr` archive → `AppData`, `AppLayout` and `Media` |
 | `Loading/Cdp.cs` | tabular connector table → `DataSource` |
@@ -15,7 +15,7 @@ Reads an app folder into a `CanvasApp` ([model](model.md)). [Back](README.md)
 
 ## App shapes
 
-`AppLoader.Load(path, libraries?)` opens four shapes, and `LooksLikeApp(folder)` says whether a path is one of them — the same rule serves the page's browser ([hosting](hosting.md#host-http)): what it marks as openable opens, nothing more.
+`AppLoader.Load(path, libraries?)` opens four shapes, and `LooksLikeApp(folder)` says whether a path is one of them — the same rule serves a host's explorer: what it marks as openable opens, nothing more.
 
 | Shape | Reading |
 |---|---|

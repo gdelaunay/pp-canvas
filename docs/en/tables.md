@@ -56,7 +56,7 @@ A collection (`Collect` variable) is a `Collection`: in-memory `TableValue`, eac
 - **1-N** (on a `RelatedTable`): the lookup (`ReferencingAttribute`) of the target row in the linked table is set to the relationship's row, or cleared (`Unrelate`, only if it targets this row). Not found or outside the relationship: `NotFound`, nothing changed.
 - **N-N** (on a `RelatedManyTable`): the association goes through the store (`RelateAsync` / `UnrelateAsync`), like the player — see [stores](stores.md#n-n-relationships). The target row is first found in the linked table's cache as for `Patch`: not found → `NotFound`, nothing changed (rule observed identical to 1-N). Already associated (`Relate`) or not associated (`Unrelate`): no effect, no error (observed on the player). Once the association is written, the atoms of both tables are invalidated for [reactivity](runtime.md#reactivity).
 
-**Limit**: in the cases where the Power Apps formula could differ from the source (`Relate` of an association already present, `Unrelate` of an absent association), the runtime applies the source's semantics, measured live — not observed on the player ([support](https://forgejo.gdelaunay.fr/gdelaunay/pp-runtimes/src/branch/main/canvas/docs/en/support.md#tables)).
+**Limit**: in the cases where the Power Apps formula could differ from the source (`Relate` of an association already present, `Unrelate` of an absent association), the runtime applies the source's semantics, measured live — not observed on the player ([support](support.md#tables)).
 
 ## Modifications
 

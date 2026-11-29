@@ -1,4 +1,4 @@
-# Tests and CLI
+# Tests
 
 Reading an app's `tests/`, running the Test Studio suites, report, CLI. Then the tests of the engine itself. [Back](README.md)
 
@@ -6,26 +6,10 @@ Reading an app's `tests/`, running the Test Studio suites, report, CLI. Then the
 
 | File | Role |
 |---|---|
-| `Program.cs` | `pp-canvas test` CLI |
 | `Testing/TestLoader.cs` | `tests/*.yaml`, `_app.yaml`, `_runtime.yaml` → `AppTests` |
 | `Testing/TestData.cs` | `tests/data/*` → rows per table |
 | `Testing/ConnectorData.cs` | `tests/connectors/*.yaml` → `SimulatedConnectors` |
 | `Testing/TestRunner.cs` | running suites and cases |
-| `Testing/JUnitReport.cs` | JUnit report |
-
-## CLI (`Program.cs`)
-
-`pp-canvas test <folder> [--junit <file>] [--env <url> | --dataverse <url>] [--libraries <folder>]` — the `dev` command of the same `Program.cs`: [hosting](hosting.md). `--env` and `--dataverse`: exclusive (code 2).
-
-1. `AppLoader.Load`, `TestLoader.Load`.
-2. `--dataverse`: `Dataverse` alone. `RunContext.Store` returns the Dataverse table, `null` for a `Tabular` source (stays in memory); mocked connectors. Local address: without token (Dataworld, `database/`).
-3. `--env`: `DefaultAzureCredential`, `Dataverse`, then `Connections` if the app has connectors or tabular tables. `RunContext.Store`: `TabularStore` for a `Tabular` source, otherwise `dataverse.Store`; `RunContext.Connectors`: `ConnectorClient`.
-4. `TestRunner.RunAsync`, `JUnitReport.Write` if `--junit`.
-5. Console output: one line per case (✓, ✗ with step and message, `-` skipped), then totals.
-
-Exit code: 0 all passed; 1 a case or `OnTestSuiteComplete` failed; 2 usage, loading or report writing (`IOException`, `InvalidDataException`, access, HTTP, authentication).
-
-Message language: `PP_LANG` (`fr`, `en`), otherwise the system's; English if it is not French ([conventions](https://forgejo.gdelaunay.fr/gdelaunay/pp-runtimes/src/branch/main/canvas/docs/en/engine.md#conventions)).
 
 ## AppTests
 
@@ -65,13 +49,9 @@ Message language: `PP_LANG` (`fr`, `en`), otherwise the system's; English if it 
 
 **`RunAsync`**: suites in order, then `OnTestSuiteComplete` (error: `SuiteReport.Error`).
 
-## JUnitReport
-
-`Write(suites, path)` (folder created) / `Build`. One `<testsuite>` per suite, one `<testcase>` per case (`classname` = suite), `<failure>` (step and message), `<skipped>`, `<system-out>` (`Trace :`, `Notify :`, `Launch :`). `OnTestSuiteComplete` failure: case `OnTestSuiteComplete` as `<error>`. Characters forbidden in XML 1.0 removed.
-
 ## Engine tests
 
-`engine/tests/` (xUnit, `PpCanvas.Tests`), messages in French whatever the machine's language (`I18nTests`). Test apps: `fixtures/apps/` (`Fixtures.Load`, `Fixtures.Dir`); component libraries: `fixtures/libraries/` (`<appDir>/../../libraries` from a test app). `fixtures/apps/` holds 12 unpacked apps, a lone `.msapp` (`Packaged/Runtime.msapp`), a classic export folder (`Exportee`) and its `.zip` (`Exportee.zip`).
+`tests/` (xUnit, `Pp.Canvas.Tests`), messages in French whatever the machine's language (`I18nTests`). Test apps: `fixtures/apps/` (`Fixtures.Load`, `Fixtures.Dir`); component libraries: `fixtures/libraries/` (`<appDir>/../../libraries` from a test app). `fixtures/apps/` holds 12 unpacked apps, a lone `.msapp` (`Packaged/Runtime.msapp`), a classic export folder (`Exportee`) and its `.zip` (`Exportee.zip`).
 
 | App | Origin / content |
 |---|---|
@@ -84,7 +64,7 @@ Message language: `PP_LANG` (`fr`, `en`), otherwise the system's; English if it 
 | `ConnecteurPerso` | custom connector, mocked responses |
 | `SharePoint` | SharePoint list, test data |
 | `Tabulaire` | SQL Server, Excel, SharePoint list (multiple choices and persons, lookup) |
-| `Themes` | modern themes: the entries of `References/ModernThemes.json` observed on seven app exports (lock, extreme torsion and vibrancy, adjusted shade, `RedTheme`), a screen whose controls render the catalog defaults citing `App.Theme` ([computation](https://forgejo.gdelaunay.fr/gdelaunay/pp-runtimes/src/branch/main/canvas/docs/en/fluent-theme-calcul.md#observation-apps)) |
+| `Themes` | modern themes: the entries of `References/ModernThemes.json` observed on seven app exports (lock, extreme torsion and vibrancy, adjusted shade, `RedTheme`), a screen whose controls render the catalog defaults citing `App.Theme` ([computation](fluent-theme-calcul.md#observation-apps)) |
 | `Reactive` | Responsive layout (`DocumentLayoutScaleToFit` false): `App.Width/Height` follow the size reported by the host |
 | `Carre` | square Fixed layout (800 × 800): `Screen.Orientation` and `Screen.Size` at the tie of two breakpoints |
 | `Packaged`, `Exportee`, `Exportee.zip` | the three packaged app shapes: lone `.msapp` (archive of `Runtime`), export folder and its `.zip` — none carries `tests/` or `libraries/` |
@@ -105,22 +85,17 @@ Message language: `PP_LANG` (`fr`, `en`), otherwise the system's; English if it 
 | `DataverseTests` | live tables: read, writes (including lookup cleared on a row recreated by the upsert), refusals, same queries as memory, image column (`SourceImage`: Dataverse only, not applicable on Dataworld) |
 | `DataverseStoreTests` | write requests on a fake server: lookup cleared in a single `PATCH` (`_<lookup>_value: null`, `AutoDisassociate`), lookup set by `@odata.bind` |
 | `ManyToManyTests` | N-N outside execution: columns set on both sides, typing (table on the other side), test data associations, shared in-memory tracking |
-| `DataverseN2NTests` | live N-N (Dataworld): read by navigation from both sides, `Relate` / `Unrelate`, duplicate and absent without error, row not found |
-| `SharePointTests` | list; live: `DelegationMatchesMemory`, `MissingRowWrites` (`Patch` and `Remove` of a row deleted meanwhile) |
-| `TabularTests` | SQL Server, Excel, live array columns |
 | `DelegationTests` | 600 rows in memory: delegated filter, search, sort, count, aggregates, the rest capped |
 | `NotificationTests` | notification of a failed write |
 | `ThemeTests` | ramp of each theme against the player observations, `PrimaryForeground`, settings read from the archive, themes as globals, published values and publication when the active theme changes |
-| `JUnitReportTests` | report |
-| `I18nTests` | message language: French reference, English from the catalog, fallback to French, engine and Power Fx messages in the session language, browser language (`Accept-Language`) |
+| `I18nTests` | message language: French reference, English from the catalog, fallback to French, engine and Power Fx messages in the session language, session language |
 
 **Live tests**: `LiveFact(variable)` attribute, skipped if the variable is absent. Paths from the repository root.
 
 | Variable | Suite | Required environment |
 |---|---|---|
 | `PP_CANVAS_ENV` | `DataverseTests` | tables of `Donnees` (solution `pptst_`) and row `DATA-001`: `dataworld serve canvas/engine/tests/fixtures/apps/Donnees/Donnees.msapr --db :memory: --data database/tests/fixtures/data` |
-| `PP_CANVAS_ENV` | `DataverseN2NTests` | N-N link of `N2N` and its seed (essai `E1` ↔ contact `Anne`): `dataworld serve canvas/engine/tests/fixtures/apps/N2N/N2N.msapr --db :memory: --data canvas/engine/tests/fixtures/apps/N2N/tests/data` |
-| `PP_CANVAS_CONNECTORS_ENV` | `ConnectorTests`, `SharePointTests`, `TabularTests` | active connections Office 365 Users and PP Runtime Test API (solution `PPRuntimeTests`); list `test_transformation_Voitures` (SharePoint); connections of the `Tabulaire` app (SQL Server, Excel) |
+| `PP_CANVAS_ENV` | `PP_CANVAS_CONNECTORS_ENV` | `ConnectorTests`, `SharePointTests`, `TabularTests` | active connections Office 365 Users and PP Runtime Test API (solution `PPRuntimeTests`); list `test_transformation_Voitures` (SharePoint); connections of the `Tabulaire` app (SQL Server, Excel) |
 | `PP_CANVAS_SHAREPOINT_SITE`, `PP_CANVAS_SQL_SERVER` | `SharePointTests`, `TabularTests` | anonymized fixtures (`contoso`): real URL of the SharePoint site and real host of the SQL server, put back into the sources' dataset (`LiveSource`) |
 
 The live tests compare the rows and aggregates of the real source with those of the `MemoryStore`: they guarantee that the in-memory semantics stay the source's.
@@ -130,5 +105,5 @@ The live tests compare the rows and aggregates of the real source with those of 
 ## Extending
 
 - New file or key in `tests/`: `TestLoader` (suites, `_runtime`), `TestData` (data), `ConnectorData` (responses).
-- New report field: `CaseReport`, `Program` (console), `JUnitReport`.
+- New report field: `CaseReport`; its serialization (console, JUnit, a tool input format) is the host’s.
 - New tested behavior: a Test Studio case in an app of `fixtures/apps` + its expected status in `TestStudioTests`; new app = new folder + row above; new library component = `fixtures/libraries/<Lib>/Src/Components/`.

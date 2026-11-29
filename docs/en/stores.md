@@ -78,7 +78,7 @@ Choice: label ↔ value from `AppData.OptionValues` (Yes/No: boolean value). Dat
 | associate | `POST <set>(<key>)/<navigation>/$ref`, body `{ "@odata.id": "<other>(<linkedKey>)" }`; already present: **412**, ignored (the player does not make it an error); row or target absent: 404 |
 | disassociate | `DELETE <set>(<key>)/<navigation>(<linkedKey>)/$ref`; absent: 204, no effect |
 
-Contract observed on Dataworld (mirror of Dataverse, [database/docs/en/api.md](https://forgejo.gdelaunay.fr/gdelaunay/pp-runtimes/src/branch/main/database/docs/en/api.md)). `$expand` of an N-N navigation and lambda filter (`any` / `all`) on an N-N navigation: not supported by the server, without consequence: Studio refuses an N-N column in a condition ([delegation](delegation.md)).
+Contract observed on Dataworld (mirror of Dataverse, `database/docs/en/api.md` (adapter contract, host side)). `$expand` of an N-N navigation and lambda filter (`any` / `all`) on an N-N navigation: not supported by the server, without consequence: Studio refuses an N-N column in a condition ([delegation](delegation.md)).
 
 ### Attachments
 

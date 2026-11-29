@@ -57,4 +57,4 @@ Constraints: `Required`, `MaxLength`, `MinValue`, `MaxValue`. Others: `Default` 
 ## Extending
 
 - New information on an element: field of `Element`, filled in `AppLoader.Add`.
-- New column type: value of `Column.Type`, then see "Column type" in [engine](https://forgejo.gdelaunay.fr/gdelaunay/pp-runtimes/src/branch/main/canvas/docs/en/engine.md#where-to-change).
+- New column type: value of `Column.Type`, then see "Column type" in [README](README.md#where-to-change-for).
