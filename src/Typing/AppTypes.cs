@@ -202,7 +202,7 @@ sealed class AppTypes
                 _userFunctions[udf.Ident.Name.Value] = source.Formula.Text[span.Min..span.Lim];
             }
             _engine.Current = null;
-            foreach (var udf in UserDefinedFunction.CreateFunctions(parsed.UDFs.Where(u => u.IsParseValid), _engine.CreateResolver(), out _))
+            foreach (var udf in UserDefinedFunction.CreateFunctions(parsed.UDFs.Where(u => u.IsParseValid), _engine.Resolver(), out _))
                 try { Config.SymbolTable.AddFunction(udf); } catch (Exception ex) { Faults.Add(T($"fonction {udf.Name} : {ex}")); }
         }
     }

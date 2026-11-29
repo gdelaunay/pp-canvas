@@ -36,9 +36,15 @@ sealed class StudioEngine : Engine
     }
 
 #pragma warning disable CS0672
-    internal override INameResolver CreateResolver() =>
-        new CanvasSymbols(this, Current == null ? [GetCombinedEngineSymbols()] : [Current, GetCombinedEngineSymbols()]);
+    private protected override INameResolver CreateResolver() => MakeResolver();
 #pragma warning restore CS0672
+
+    // Le resolver pour les appels directs (AppTypes : UserDefinedFunction.CreateFunctions) ; l'override ci-dessus,
+    // lui, sert au moteur (CreateResolverInternal, même accessibilité que sa base upstream)
+    public INameResolver Resolver() => MakeResolver();
+
+    INameResolver MakeResolver() =>
+        new CanvasSymbols(this, Current == null ? [GetCombinedEngineSymbols()] : [Current, GetCombinedEngineSymbols()]);
 
     sealed class CanvasSymbols(StudioEngine engine, ReadOnlySymbolTable[] tables) : ComposedReadOnlySymbolTable(tables), INameResolver
     {
