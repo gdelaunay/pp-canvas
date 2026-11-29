@@ -1,0 +1,80 @@
+name: Release
+
+# Sur étiquette v* : gate (étiquette == version du csproj + suite de tests),
+# pack de Pp.Canvas, push vers le feed NuGet Forgejo, puis création de la
+# release du tag avec le .nupkg en asset. Modèle : pp-power-fx.
+#
+# Ce fichier vit dans .github/workflows — GitHub le lit nativement, Forgejo le
+# lit en repli (pas de dossier .forgejo/workflows : Forgejo ne lit que le
+# premier dossier trouvé).
+#
+# Runners :
+#   GitHub  : hébergés (windows-latest).
+#   Forgejo : self-hosté — Windows sur le poste Fractal, label windows-latest.
+#             Le label est un nom de routage, pas l'OS.
+#
+# Secret requis : NUGET_TOKEN (token Forgejo, permission package write).
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  gate:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+      - name: Gate — étiquette == version
+        run: |
+          expected="$(dotnet msbuild src/PpCanvas.csproj -getProperty:PackageVersion)"
+          tag="${GITHUB_REF_NAME#v}"
+          if [ "$tag" != "$expected" ]; then
+            echo "::error::étiquette $GITHUB_REF_NAME ≠ version du csproj ($expected) — bumper avant de tagger."
+            exit 1
+          fi
+      - name: Gate — tests
+        run: dotnet test tests -c Release
+
+  publish:
+    needs: gate
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Traductions
+        run: node scripts/i18n-test.mjs
+      - name: Pack
+        run: dotnet pack src/PpCanvas.csproj -c Release -o artifacts
+      - name: Push vers le feed Forgejo
+        env:
+          NUGET_TOKEN: ${{ secrets.NUGET_TOKEN }}
+        run: |
+          # Pas de glob entre guillemets : dotnet nuget push n'étend pas les motifs
+          # et bash ne l'étend pas dans "…".
+          # --no-symbols : Forgejo refuse les .snupkg (400 sur /symbolpackage).
+          for pkg in artifacts/*.nupkg; do
+            dotnet nuget push "$pkg" \
+              --source https://forgejo.gdelaunay.fr/api/packages/gdelaunay/nuget/index.json \
+              --api-key "$NUGET_TOKEN" \
+              --skip-duplicate \
+              --no-symbols
+          done
+      - name: Release du tag (asset .nupkg)
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node scripts/ci-release.mjs --dir artifacts
