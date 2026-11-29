@@ -1,0 +1,41 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>Pp.Canvas</AssemblyName>
+    <RootNamespace>PpCanvas</RootNamespace>
+    <Version>0.1.0</Version>
+    <!-- Fork Power Fx : internes ouverts à Pp.Canvas par InternalsVisibleTo (src/pp/AssemblyInfo.Pp.cs du fork) ;
+         1.8.1-pp.2 : CreateResolver internal virtual (delta fork, voir la fiche) -->
+    <PowerFxVersion>1.8.1-pp.2</PowerFxVersion>
+    <!-- Messages de la lib : anglais (ressource de repli) et français -->
+    <SatelliteResourceLanguages>en-US;fr-FR</SatelliteResourceLanguages>
+    <!-- Membres internes du moteur (TexlFunction, DType, liaison ; table en mémoire de l'interpréteur) : fonctions et tables propres aux canvas -->
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <NoWarn>$(NoWarn);CS0618</NoWarn>
+    <!-- switch sur un enum sans cas par défaut : une valeur nommée oubliée est une erreur (CS8509) ; valeur hors enum ignorée (CS8524) -->
+    <NoWarn>$(NoWarn);CS8524</NoWarn>
+    <WarningsAsErrors>$(WarningsAsErrors);CS8509</WarningsAsErrors>
+    <!-- Frontière hôte / lib : pas de FrameworkReference AspNetCore, pas d'Azure.Identity, pas d'accès disque hors des ports.
+         Les hôtes (pp-runtimes : serveur de dev, connecteurs réels, single-file ; pp-toolkit : CLI npm) fournissent les capacités. -->
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Pp.PowerFx.Core" Version="$(PowerFxVersion)" />
+    <PackageReference Include="Pp.PowerFx.Interpreter" Version="$(PowerFxVersion)" />
+    <PackageReference Include="Pp.PowerFx.Json" Version="$(PowerFxVersion)" />
+    <PackageReference Include="YamlDotNet" Version="18.1.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Catalogue des contrôles (Loading/Catalog) et table d'ancrage du thème (Typing/BrandPalette) -->
+    <EmbeddedResource Include="../reference/*.json" Exclude="../reference/icons-rendered.json"
+                      LogicalName="reference/%(Filename)%(Extension)" />
+    <!-- Messages en anglais (I18n) -->
+    <EmbeddedResource Include="en.json" LogicalName="i18n/en.json" />
+    <InternalsVisibleTo Include="Pp.Canvas.Tests" />
+  </ItemGroup>
+
+</Project>
