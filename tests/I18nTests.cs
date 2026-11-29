@@ -2,6 +2,8 @@
 // vérifient les textes de référence) ; anglais par le catalogue embarqué. Langue du navigateur : côté hôte (runtime de dev).
 using System.Globalization;
 using System.Runtime.CompilerServices;
+using System.Text;
+using System.Text.Json;
 using Microsoft.PowerFx.Types;
 using PpCanvas.Execution;
 using static PpCanvas.I18n;
@@ -59,6 +61,47 @@ public class I18nTests
         var value = await runtime.EvalAsync(null,
             "Concat([Language(), Text(1234.5), Text(Date(2026, 3, 15)), First(Calendar.MonthsLong()).Value], Value, \"|\")", false, null);
         Assert.Equal(expected, Assert.IsType<StringValue>(value).Value);
+    }
+
+    // Catalogue additionnel d'un hôte (I18n.AddCatalog) : traduction en anglais, priorité au plus récent,
+    // repli sur celui de la lib, ignoré en français. Clés propres à chaque test : Extra est global à l'assembly.
+    static MemoryStream Catalog(params (string Key, string En)[] texts)
+    {
+        var json = JsonSerializer.Serialize(texts.ToDictionary(t => t.Key, t => t.En));
+        return new MemoryStream(Encoding.UTF8.GetBytes(json));
+    }
+
+    [Fact]
+    public void HostCatalogTranslatesInEnglish()
+    {
+        AddCatalog(Catalog(("{0} : relevé de l'hôte", "{0}: host reading")));
+        var name = "Capteur1";
+        Assert.Equal("Capteur1: host reading", T($"{name} : relevé de l'hôte", English));
+    }
+
+    [Fact]
+    public void HostCatalogLatestRegistrationWins()
+    {
+        AddCatalog(Catalog(("{0} : premier hôte", "{0}: first host")));
+        AddCatalog(Catalog(("{0} : premier hôte", "{0}: second host")));
+        var name = "Capteur1";
+        Assert.Equal("Capteur1: second host", T($"{name} : premier hôte", English));
+    }
+
+    [Fact]
+    public void HostCatalogFallsBackToTheLibraryOne()
+    {
+        AddCatalog(Catalog(("{0} : clé absente de la lib", "{0}: lib-unknown key")));
+        var name = "Label1";
+        Assert.Equal("Label1: unknown target", T($"{name} : cible inconnue", English));
+    }
+
+    [Fact]
+    public void HostCatalogIsIgnoredInFrench()
+    {
+        AddCatalog(Catalog(("{0} : relevé de l'hôte", "{0}: host reading")));
+        var name = "Capteur1";
+        Assert.Equal("Capteur1 : relevé de l'hôte", T($"{name} : relevé de l'hôte", new("fr-FR")));
     }
 
 }

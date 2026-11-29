@@ -7,8 +7,10 @@
     <AssemblyName>Pp.Canvas</AssemblyName>
     <RootNamespace>PpCanvas</RootNamespace>
     <Version>0.1.1</Version>
+    <Authors>gdelaunay</Authors>
     <Description>Moteur sémantique des canvas apps — chargement, typage, évaluation réactive, Test Studio.</Description>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
     <!-- Fork Power Fx : internes ouverts à Pp.Canvas par InternalsVisibleTo (src/pp/AssemblyInfo.Pp.cs du fork) ;
          1.8.1-pp.2 : CreateResolver internal virtual (delta fork, voir la fiche) -->
     <PowerFxVersion>1.8.1-pp.2</PowerFxVersion>
@@ -29,6 +31,11 @@
     <PackageReference Include="Pp.PowerFx.Interpreter" Version="$(PowerFxVersion)" />
     <PackageReference Include="Pp.PowerFx.Json" Version="$(PowerFxVersion)" />
     <PackageReference Include="YamlDotNet" Version="18.1.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Lisez-moi du paquet (nuget.org / feed) -->
+    <None Include="../README.md" Pack="true" PackagePath="README.md" />
   </ItemGroup>
 
   <ItemGroup>

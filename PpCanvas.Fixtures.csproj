@@ -1,15 +1,24 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <TargetFramework>net10.0</TargetFramework>
+    <TargetFramework>netstandard2.0</TargetFramework>
     <IncludeBuildOutput>false</IncludeBuildOutput>
     <EnableDefaultItems>false</EnableDefaultItems>
     <PackageId>Pp.Canvas.Fixtures</PackageId>
+    <Authors>gdelaunay</Authors>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
     <Description>Fixtures des tests de Pp.Canvas : apps et librairies exportées (fixtures/apps, fixtures/libraries), source unique pour les suites hôtes.</Description>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <!-- Faux positif pour un paquet de contenu sans code : le groupe de dépendances est vide et les
+         contentFiles (any/any) valent pour tout TFM consommateur, netstandard2.0 inclus. -->
+    <NoWarn>$(NoWarn);NU5128</NoWarn>
     <!-- Même numéro que Pp.Canvas : gate de release sur un seul version (release.yml) -->
     <Version>0.1.1</Version>
   </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="README.md" Pack="true" PackagePath="README.md" />
+  </ItemGroup>
 
   <ItemGroup>
     <!-- Paquet de contenu pur : les fixtures des tests de la lib, livrées en contentFiles
