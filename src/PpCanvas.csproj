@@ -6,7 +6,7 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <AssemblyName>Pp.Canvas</AssemblyName>
     <RootNamespace>PpCanvas</RootNamespace>
-    <Version>0.1.0</Version>
+    <Version>0.1.1</Version>
     <!-- Fork Power Fx : internes ouverts à Pp.Canvas par InternalsVisibleTo (src/pp/AssemblyInfo.Pp.cs du fork) ;
          1.8.1-pp.2 : CreateResolver internal virtual (delta fork, voir la fiche) -->
     <PowerFxVersion>1.8.1-pp.2</PowerFxVersion>
@@ -36,6 +36,9 @@
     <!-- Messages en anglais (I18n) -->
     <EmbeddedResource Include="en.json" LogicalName="i18n/en.json" />
     <InternalsVisibleTo Include="Pp.Canvas.Tests" />
+    <!-- Hôte headless du toolkit : AppLoader, AppTypes, StudioEngine, CanvasLibrary, TestRunner (même patron que le fork,
+         qui ouvre ses internes à Pp.Canvas) -->
+    <InternalsVisibleTo Include="PpFx" />
   </ItemGroup>
 
 </Project>
